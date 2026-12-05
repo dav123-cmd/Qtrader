@@ -28,3 +28,5 @@ db.sqlite3
 "@ | Add-Content .gitignore
 
 .env.prod.example
+
+!.env.prod.example
