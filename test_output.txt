@@ -1,0 +1,82 @@
+2026-12-05 18:42:12,236 INFO httpx2 HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 400 Bad Request"
+Creating test database for alias 'default'...
+Got an error creating the test database: database "test_quantumtrader_x" already exists
+
+Destroying old test database for alias 'default'...
+.EC:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
+  mw_instance = middleware(adapted_handler)
+.2026-12-05 18:42:32,685 ERROR django.security.DisallowedRedirect Unsafe redirect to URL with protocol 'accounts'
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\kingk\QUANTUMTRADER_X\config\urls.py", line 13, in admin_login_redirect
+    return redirect(f"{settings.LOGIN_URL}?next={request.GET.get('next', '/admin/')}")
+  File "C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\shortcuts.py", line 59, in redirect
+    return redirect_class(
+        resolve_url(to, *args, **kwargs),
+        preserve_request=preserve_request,
+        max_length=max_length,
+    )
+  File "C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\http\response.py", line 658, in __init__
+    raise DisallowedRedirect(
+        "Unsafe redirect to URL with protocol '%s'" % parsed.scheme
+    )
+django.core.exceptions.DisallowedRedirect: Unsafe redirect to URL with protocol 'accounts'
+F......2026-12-05 18:44:45,759 WARNING django.request Forbidden: /api/dashboard/sample-chart/
+..2026-12-05 18:44:48,378 WARNING django.request Unauthorized: /api/security/overview/
+..2026-12-05 18:44:57,838 WARNING django.request Forbidden: /api/dashboard/sample-chart/
+...2026-12-05 18:45:03,645 WARNING django.request Bad Request: /api/security/2fa/confirm/
+.2026-12-05 18:45:06,018 WARNING django.request Bad Request: /api/security/2fa/disable/
+.2026-12-05 18:45:08,050 WARNING django.request Bad Request: /api/security/secrets/
+..2026-12-05 18:45:11,099 WARNING django.request Bad Request: /api/security/password/
+2026-12-05 18:45:13,605 WARNING django.request Bad Request: /api/security/password/
+............2026-12-05 18:46:02,177 WARNING django.request Not Found: /api/security/sessions/13/revoke/
+.....2026-12-05 18:46:08,671 WARNING django.request Too Many Requests: /api/security/secrets/
+..........C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
+  mw_instance = middleware(adapted_handler)
+.C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
+  mw_instance = middleware(adapted_handler)
+.C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
+  mw_instance = middleware(adapted_handler)
+2026-12-05 18:46:37,655 WARNING django.request Not Found: /api/chat/conversations/6/
+..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
+  mw_instance = middleware(adapted_handler)
+2026-12-05 18:46:51,168 WARNING django.request Bad Request: /api/chat/message/
+2026-12-05 18:46:51,175 WARNING django.request Bad Request: /api/chat/message/
+2026-12-05 18:46:51,186 WARNING django.request Not Found: /api/chat/message/
+..2026-12-05 18:46:54,334 WARNING django.request Forbidden: /api/chat/message/
+...C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
+  mw_instance = middleware(adapted_handler)
+..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
+  mw_instance = middleware(adapted_handler)
+....2026-12-05 18:47:23,827 WARNING django.request Bad Request: /api/memory/notes/
+2026-12-05 18:47:23,833 WARNING django.request Bad Request: /api/memory/notes/
+2026-12-05 18:47:25,152 WARNING django.request Not Found: /api/memory/notes/5/
+2026-12-05 18:47:25,157 WARNING django.request Forbidden: /api/memory/notes/
+..........2026-12-05 18:47:40,072 ERROR backtesting.api Could not queue backtest 1
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\backtesting\api.py", line 103, in runs
+    run_backtest_task.apply_async(kwargs={"run_id": run.id}, retry=False)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
+    raise effect
+ConnectionError: no redis
+2026-12-05 18:47:40,088 ERROR django.request Service Unavailable: /api/backtests/
+.2026-12-05 18:47:41,369 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,374 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,378 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,383 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,389 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,395 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,400 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,406 WARNING django.request Bad Request: /api/backtests/
+2026-12-05 18:47:41,411 WARNING django.request Bad Request: /api/backtests/
+.

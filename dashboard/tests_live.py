@@ -47,3 +47,11 @@ class FileChecks(SimpleTestCase):
     def test_market_template_divs_are_balanced(self):
         text = (Path(settings.BASE_DIR) / "templates" / "dashboard" / "market.html").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r"<div[\s>]", text)), len(re.findall(r"</div>", text)))
+
+    def test_non_crypto_pages_offer_a_refresh_interval_picker(self):
+        self.assertContains(self.client.get("/forex/"), 'id="livePoll"')
+
+    def test_live_script_limits_the_refresh_choices(self):
+        text = (Path(settings.BASE_DIR) / "static" / "js" / "live-chart.js").read_text(encoding="utf-8")
+        self.assertIn("[5000, 10000, 15000, 30000]", text)
+        self.assertIn("qtx_live_poll_ms", text)

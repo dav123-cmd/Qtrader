@@ -7,14 +7,30 @@
   const REALTIME = rootEl.dataset.market === "crypto";
   const symbolSel = $("symbolSelect"), tfSel = $("timeframeSelect");
   const statusEl = $("liveStatus"), priceEl = $("livePriceTick"), noteEl = $("liveNote"), freshEl = $("liveFresh"), feedEl = $("liveFeed");
+  const pollSel = $("livePoll"), pollWrap = $("livePollWrap");
   const INTERVALS = { "1m": 1, "5m": 5, "15m": 15, "30m": 30, "1h": 60, "4h": 240, "1d": 1440, "1w": 10080 };
   const TF_SECONDS = Object.fromEntries(Object.entries(INTERVALS).map(([k, v]) => [k, v * 60]));
-  const POLL_MS = 15000;
+  const POLL_CHOICES = [5000, 10000, 15000, 30000];
 
-  feedEl.textContent = REALTIME ? "(Kraken, real time)" : "(price check every 15 s, feed may be delayed)";
-  noteEl.textContent = REALTIME
-    ? "Prices stream from Kraken straight to your browser, so keep this tab open. Display only: the scanner, analysis and models use closed candles only."
-    : "Prices are checked every 15 seconds from your data provider (Yahoo), which can be delayed by about 15 minutes, and only move while the market is open. The newest candle is built from these checks, so its high and low can miss spikes in between. Display only.";
+  function savedPoll() {
+    try {
+      const v = parseInt(window.localStorage.getItem("qtx_live_poll_ms"), 10);
+      return POLL_CHOICES.includes(v) ? v : 10000;
+    } catch (e) { return 10000; }
+  }
+  let pollMs = savedPoll();
+  pollWrap.hidden = REALTIME;
+  pollSel.value = String(pollMs);
+
+  function describeFeed() {
+    feedEl.textContent = REALTIME ? "(Kraken, real time)" : "(price check every " + pollMs / 1000 + " s, feed may be delayed)";
+    noteEl.textContent = REALTIME
+      ? "Prices stream from Kraken straight to your browser, so keep this tab open. Display only: the scanner, analysis and models use closed candles only."
+      : "Prices are checked every " + pollMs / 1000 + " seconds from your data provider (Yahoo), which can be delayed by about 15 minutes, and only move while the market is open. " +
+        "Checking faster cannot make the provider's price newer, and very fast checks can get you rate limited. " +
+        "The newest candle is built from these checks, so its high and low can miss spikes in between. Display only.";
+  }
+  describeFeed();
 
   const container = $("liveChart");
   const chart = LightweightCharts.createChart(container, {
@@ -29,7 +45,7 @@
   });
   new ResizeObserver(() => chart.applyOptions({ width: container.clientWidth })).observe(container);
 
-  let socket = null, generation = 0, retry = 0, retryTimer = null, pollTimer = null, failures = 0;
+  let socket = null, generation = 0, retry = 0, retryTimer = null, pollTimer = null, failures = 0, currentPoll = null;
   let lastTime = 0, historyLast = 0, historyClose = null, forming = null;
 
   const setStatus = (text, level) => { statusEl.textContent = text; statusEl.className = "sec-badge " + level; };
@@ -89,7 +105,7 @@
     ws.onerror = () => { try { ws.close(); } catch (e) { /* ignore */ } };
   }
 
-  // ---- other markets: price checks every 15 seconds ----
+  // ---- other markets: repeated price checks ----
   function applyQuote(q, tfSec) {
     const price = Number(q.price), qt = toSeconds(q.timestamp);
     if (!Number.isFinite(price) || !Number.isFinite(qt) || !historyLast) return;
@@ -129,7 +145,8 @@
         freshEl.textContent = e.message;
       }
     }
-    pollTimer = setTimeout(() => pollQuote(gen, symbol, tfSec), Math.min(120000, POLL_MS * (1 + failures)));
+    // slow down automatically after errors so a struggling provider is not hammered
+    pollTimer = setTimeout(() => pollQuote(gen, symbol, tfSec), Math.min(120000, pollMs * (1 + failures)));
   }
 
   async function start() {
@@ -137,6 +154,7 @@
     const gen = generation;
     [retryTimer, pollTimer].forEach((t) => { if (t) clearTimeout(t); });
     if (socket) { try { socket.onclose = null; socket.close(); } catch (e) { /* ignore */ } socket = null; }
+    currentPoll = null;
     retry = 0; failures = 0; lastTime = 0; forming = null; historyLast = 0; historyClose = null;
     series.setData([]); priceEl.textContent = "--"; freshEl.textContent = "";
     const symbol = symbolSel.value, tf = tfSel.value;
@@ -164,6 +182,7 @@
         historyLast = last.time; historyClose = last.close;
       }
       setStatus("Checking prices", "warn");
+      currentPoll = { gen, symbol, tfSec };
       pollQuote(gen, symbol, tfSec);
     } catch (e) {
       if (gen !== generation) return;
@@ -172,6 +191,17 @@
     }
   }
 
+  pollSel.addEventListener("change", () => {
+    const v = parseInt(pollSel.value, 10);
+    if (!POLL_CHOICES.includes(v)) return;
+    pollMs = v;
+    try { window.localStorage.setItem("qtx_live_poll_ms", String(v)); } catch (e) { /* storage can be blocked */ }
+    describeFeed();
+    if (currentPoll && currentPoll.gen === generation) {
+      if (pollTimer) clearTimeout(pollTimer);
+      pollQuote(currentPoll.gen, currentPoll.symbol, currentPoll.tfSec);
+    }
+  });
   symbolSel.addEventListener("change", start);
   tfSel.addEventListener("change", start);
   const waiter = setInterval(() => { if (symbolSel.value) { clearInterval(waiter); start(); } }, 300);

@@ -68,3 +68,7 @@ websockets==17.4
 whitenoise==6.12.0
 xgboost==3.4.1
 yfinance==1.8.0
+
+docker compose up -d
+celery -A config worker -l info --pool=solo
+celery -A config beat -l info
