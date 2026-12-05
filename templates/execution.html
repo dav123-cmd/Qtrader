@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% csrf_token %}
+<div class="sec-page">
+  <h1><i class="fa-solid fa-link"></i> Trade Execution (paper broker)</h1>
+  <div class="sec-banner" role="note"><i class="fa-solid fa-circle-info"></i>
+    Paper money only. Connections start read-only. Live trading is not implemented.</div>
+  <p id="ex-msg" class="sec-msg" role="status"></p>
+  <p id="ex-flags" class="sec-note"></p>
+  <section class="sec-card"><h2><i class="fa-solid fa-plug"></i> Connect Alpaca paper account</h2><div id="ex-connect"></div></section>
+  <div id="ex-connections" class="sec-grid"></div>
+  <section class="sec-card sec-wide">
+    <h2><i class="fa-solid fa-receipt"></i> Order log</h2>
+    <div class="sec-scroll"><table class="sec-table"><thead><tr>
+      <th>Time</th><th>Symbol</th><th>Qty</th><th>Status</th><th>Fill</th><th>Slippage %</th><th>Note</th>
+    </tr></thead><tbody id="ex-orders"></tbody></table></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/execution.js' %}"></script>
+{% endblock %}

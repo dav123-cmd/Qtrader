@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}QUANTUMTRADER X{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <i class="fa-solid fa-atom"></i>
+      <span>QUANTUMTRADER X</span>
+    </div>
+    <nav>
+      {% for group, items in nav_groups %}
+        <div class="nav-group">{{ group }}</div>
+        {% for item in items %}
+          <a class="nav-link {% if item.slug == active %}active{% endif %}"
+             href="{% if item.slug == 'overview' %}{% url 'dashboard:overview' %}{% else %}{% url 'dashboard:section' item.slug %}{% endif %}">
+            <i class="fa-solid {{ item.icon }}"></i>
+            <span>{{ item.title }}</span>
+          </a>
+        {% endfor %}
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <h1 class="page-title">{% block page_title %}{{ section.title }}{% endblock %}</h1>
+      <div class="topbar-right">
+
+
+        <div class="bell-wrap">
+          <button class="icon-btn" id="bellBtn" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i><span class="bell-count" id="bellCount" hidden>0</span>
+          </button>
+          <div class="bell-panel" id="bellPanel" hidden>
+            <div class="bell-head">
+              <strong>Notifications</strong>
+              <span>
+                <button class="link-btn" id="bellReadAll" type="button">Mark all read</button>
+                <button class="link-btn" id="bellSettings" type="button">Settings</button>
+              </span>
+            </div>
+            <div class="bell-settings" id="bellSettingsPanel" hidden></div>
+            <div id="bellList"></div>
+          </div>
+        </div>
+
+        <span class="badge" title="Trading mode">
+          <i class="fa-solid fa-hand"></i> {{ request.user.get_trading_mode_display }}
+        </span>
+        <span class="clock" id="utcClock">--:--:-- UTC</span>
+        <form method="post" action="{% url 'accounts:logout' %}">
+          {% csrf_token %}
+          <span class="user"><i class="fa-solid fa-user"></i> {{ request.user.username }}</span>
+          <button class="icon-btn" type="submit" aria-label="Sign out" title="Sign out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </form>
+      </div>
+    </header>
+    <main class="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/notify.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

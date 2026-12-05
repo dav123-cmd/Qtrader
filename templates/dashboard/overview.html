@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Overview{% endblock %}
+{% block content %}
+<div class="sec-banner" id="killBanner" hidden role="alert"><i class="fa-solid fa-triangle-exclamation"></i> <span id="killText"></span></div>
+<div class="grid">
+  <div class="card">
+    <div class="card-label"><i class="fa-solid fa-wallet"></i> Paper balance</div>
+    <div class="split">
+      <div><div class="sub">Internal</div><div class="sub-value" id="pb-internal">--</div></div>
+      <div><div class="sub">Alpaca paper</div><div class="sub-value" id="pb-alpaca">--</div></div>
+    </div>
+    <div class="card-note" id="pb-note">Loading...</div>
+  </div>
+  <div class="card">
+    <div class="card-label"><i class="fa-solid fa-layer-group"></i> Open positions</div>
+    <div class="split">
+      <div><div class="sub">Internal</div><div class="sub-value" id="op-internal">--</div></div>
+      <div><div class="sub">Alpaca paper</div><div class="sub-value" id="op-alpaca">--</div></div>
+    </div>
+    <div class="card-note" id="op-note">Loading...</div>
+  </div>
+  <div class="card">
+    <div class="card-label"><i class="fa-solid fa-scale-balanced"></i> Today's P/L</div>
+    <div class="split">
+      <div><div class="sub">Internal</div><div class="sub-value" id="pl-internal">--</div></div>
+      <div><div class="sub">Alpaca paper</div><div class="sub-value" id="pl-alpaca">--</div></div>
+    </div>
+    <div class="card-note" id="pl-note">Loading...</div>
+  </div>
+  <div class="card">
+    <div class="card-label"><i class="fa-solid fa-brain"></i> Central AI</div>
+    <div class="card-value" id="ai-state">--</div>
+    <div class="card-note" id="ai-note">Loading...</div>
+  </div>
+</div>
+
+<div class="error-box" id="chartError" hidden></div>
+
+<div class="two-col">
+    <div class="card">
+    <div class="chart-head">
+      <span class="chart-title"><i class="fa-solid fa-chart-line"></i> Price chart</span>
+      <span class="controls">
+        <select id="priceSymbol" aria-label="Instrument"></select>
+        <select id="priceTimeframe" aria-label="Timeframe">
+          <option value="15m">15m</option><option value="1h" selected>1h</option>
+          <option value="4h">4h</option><option value="1d">1d</option>
+        </select>
+      </span>
+      <span class="tag" id="priceTag">LOADING</span>
+    </div>
+    <div class="chart-box"><canvas id="priceChart"></canvas></div>
+    <p class="muted" id="priceNote"></p>
+  </div>
+
+
+
+  <div class="card">
+    <div class="chart-head">
+      <span class="chart-title"><i class="fa-solid fa-chart-column"></i> Weekly P/L (journal)</span>
+      <span class="tag-sample" id="pnlTag" hidden>NO CLOSED TRADES YET</span>
+    </div>
+    <div class="chart-box"><canvas id="pnlChart"></canvas></div>
+  </div>
+</div>
+
+<div class="card wide">
+  <div class="card-label"><i class="fa-solid fa-user-shield"></i> Your settings</div>
+  <p class="muted">
+    Mode: {{ request.user.get_trading_mode_display }}
+    &nbsp;|&nbsp; Risk profile: {{ request.user.get_risk_profile_display }}
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{% static 'js/overview.js' %}"></script>
+{% endblock %}

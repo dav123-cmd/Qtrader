@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | AI Chatbot{% endblock %}
+{% block content %}
+<div class="error-box" id="chatError" hidden></div>
+<div class="card">
+  <div class="run-row">
+    <select id="chatConversation" aria-label="Conversation"></select>
+    <span class="muted">Rule-based answers from closed candles. Not financial advice.</span>
+  </div>
+
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" maxlength="500" autocomplete="off"
+           placeholder="Ask me to analyse an instrument, for example: Analyse EUR/USD">
+    <button class="btn-primary" id="chatSend">Send</button>
+  </div>
+
+  <div class="chips">
+    <button class="chip" data-text="Analyse EUR/USD">Analyse EUR/USD</button>
+    <button class="chip" data-text="Analyse Bitcoin on the 4h">Bitcoin on the 4h</button>
+    <button class="chip" data-text="Compare Gold and Silver">Compare Gold and Silver</button>
+    <button class="chip" data-text="Explain why BTC is bullish">Why is BTC bullish?</button>
+    <button class="chip" data-text="Calculate my position size">Position size</button>
+    <button class="chip" data-text="Show my recent decisions">Recent decisions</button>
+    <button class="chip" data-text="help">Help</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

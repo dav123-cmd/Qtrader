@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Central AI Intelligence{% endblock %}
+{% block content %}
+<div class="error-box" id="ciError" hidden></div>
+
+<div class="card">
+  <div class="run-row">
+    <select id="ciSymbol" aria-label="Instrument"></select>
+    <select id="ciTimeframe" aria-label="Trade timeframe">
+      <option value="15m">Trade on 15m</option>
+      <option value="1h" selected>Trade on 1h</option>
+      <option value="4h">Trade on 4h</option>
+    </select>
+    <button class="btn-primary" id="ciRun">Run analysis</button>
+    <span class="muted" id="ciStatus"></span>
+  </div>
+</div>
+
+<div class="card spaced" id="ciResult" hidden>
+  <div class="chart-head">
+    <span class="action-badge" id="ciAction">--</span>
+    <span class="muted" id="ciInstrument"></span>
+  </div>
+  <p id="ciExplanation"></p>
+
+  <div class="two-equal">
+    <div>
+  <p><button class="chip" id="ciPaper" type="button" hidden>Propose as paper trade</button>
+     <span class="muted" id="ciPaperStatus"></span></p>
+
+      <div class="section-label">Key supporting factors</div>
+      <ul class="plain-list" id="ciDrivers"></ul>
+    </div>
+    <div>
+      <div class="section-label">Key concerns</div>
+      <ul class="plain-list" id="ciConcerns"></ul>
+    </div>
+  </div>
+  <div class="section-label">What would change this</div>
+  <ul class="plain-list" id="ciTriggers"></ul>
+  <div class="section-label">Invalidated by</div>
+  <ul class="plain-list" id="ciInvalidation"></ul>
+
+
+  <div class="stats">
+    <div><span class="muted">Evidence score</span><strong id="ciEvidence">--</strong></div>
+    <div><span class="muted">Entry</span><strong id="ciEntry">--</strong></div>
+    <div><span class="muted">Stop-loss</span><strong id="ciStop">--</strong></div>
+    <div><span class="muted">Take-profit</span><strong id="ciTarget">--</strong></div>
+    <div><span class="muted">Reward-to-risk</span><strong id="ciRR">--</strong></div>
+  </div>
+  <p class="muted" id="ciEvidenceNote"></p>
+
+  <div class="section-label">Timeframes</div>
+  <p id="ciTimeframes" class="muted"></p>
+
+  <div class="section-label">Checklist</div>
+  <div class="table-wrap">
+    <table class="mtf-table">
+      <thead><tr><th>Check</th><th>Result</th><th>Weight</th><th>Detail</th></tr></thead>
+      <tbody id="ciChecklist"></tbody>
+    </table>
+  </div>
+
+  <div class="section-label">Blocked by</div>
+  <ul class="plain-list" id="ciBlockers"></ul>
+  <div class="section-label">Held back by</div>
+  <ul class="plain-list" id="ciHeld"></ul>
+  <div class="section-label">Warnings</div>
+  <ul class="plain-list" id="ciWarnings"></ul>
+  <div class="section-label">Not assessed</div>
+  <ul class="plain-list" id="ciNotAssessed"></ul>
+  <details class="evidence-details">
+    <summary id="ciEvidenceSummary">All evidence</summary>
+    <div class="table-wrap">
+      <table class="mtf-table">
+        <thead><tr><th>Section</th><th>Evidence</th><th>Reading</th><th>Stance</th></tr></thead>
+        <tbody id="ciEvidenceBody"></tbody>
+      </table>
+    </div>
+  </details>
+  <p><button class="btn-primary" id="ciCopy">Copy report</button> <span class="muted" id="ciCopyStatus"></span></p>
+
+
+  <div class="section-label">Risk</div>
+  <p id="ciRisk" class="muted"></p>
+  <div class="section-label">Market context</div>
+  <p id="ciMarket" class="muted"></p>
+  <ul class="plain-list" id="ciMarketNotes"></ul>
+
+  <div class="section-label">Data</div>
+  <p id="ciData" class="muted"></p>
+</div>
+
+<div class="card spaced">
+  <div class="chart-head">
+    <span class="chart-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent decisions</span>
+    <span class="muted">Click a row to reopen it</span>
+  </div>
+  <div class="table-wrap">
+    <table class="mtf-table">
+      <thead><tr><th>Time</th><th>Instrument</th><th>Timeframe</th><th>Action</th><th>Score</th><th>R:R</th></tr></thead>
+      <tbody id="ciHistory"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/central.js' %}"></script>
+{% endblock %}

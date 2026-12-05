@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}QUANTUMTRADER X | {{ section.title }}{% endblock %}
+{% block content %}
+<div class="card wide placeholder">
+  <i class="fa-solid {{ section.icon }} placeholder-icon"></i>
+  <h2>{{ section.title }}</h2>
+  <p class="muted">This section is planned for Phase {{ section.phase }} of the roadmap.</p>
+</div>
+{% endblock %}

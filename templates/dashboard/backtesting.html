@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Backtesting{% endblock %}
+{% block content %}
+<div class="error-box" id="btError" hidden></div>
+
+<div class="card">
+  <div class="chart-head">
+    <span class="chart-title"><i class="fa-solid fa-flask"></i> New backtest</span>
+    <span class="muted" id="btAttempts"></span>
+  </div>
+  <div class="run-row">
+    <select id="btKind" class="num-input" style="width:auto">
+      <option value="replay">Replay through the risk engine</option>
+      <option value="walk_forward">Walk-forward optimisation</option>
+    </select>
+    <select id="btStrategy" class="num-input" style="width:auto"></select>
+    <select id="btProfile" class="num-input" style="width:auto"></select>
+    <input id="btEquity" class="num-input" type="number" min="100" step="any" value="10000" title="Starting equity">
+    <input id="btStart" class="num-input" type="date" title="Start date (optional)">
+    <input id="btEnd" class="num-input" type="date" title="End date (optional)">
+    <button class="btn-primary" id="btRun" type="button">Run backtest</button>
+  </div>
+  <p class="muted">Replay uses the profile, equity and dates. Walk-forward searches a small preset grid and ignores them. Each backtest you run makes a lucky-looking result more likely, so decide what you are testing before you run it.</p>
+</div>
+
+<div class="card spaced">
+  <div class="chart-head"><span class="chart-title">Recent backtests</span></div>
+  <div class="table-wrap"><table class="mtf-table">
+    <thead><tr><th>Run</th><th>Type</th><th>Strategy</th><th>Status</th><th>Headline</th></tr></thead>
+    <tbody id="btRuns"></tbody></table></div>
+</div>
+
+<div class="card spaced" id="btResult" hidden>
+  <div class="chart-head"><span class="chart-title" id="btTitle">Result</span><span class="tag" id="btVerdict"></span></div>
+  <p class="muted" id="btMessage"></p>
+  <div class="stats" id="btStats"></div>
+  <div class="chart-box" id="btChartBox"><canvas id="btChart"></canvas></div>
+  <div id="btMonte"></div>
+  <div id="btRejections"></div>
+  <div class="table-wrap"><table class="mtf-table"><thead id="btHead"></thead><tbody id="btBody"></tbody></table></div>
+  <ul class="plain-list" id="btNotes"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{% static 'js/qt-charts.js' %}"></script>
+<script src="{% static 'js/backtesting.js' %}"></script>
+{% endblock %}

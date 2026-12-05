@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.env*
+data/
+backups/
+staticfiles/
+node_modules
+desktop/

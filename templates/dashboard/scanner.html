@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Market Scanner{% endblock %}
+{% block content %}
+<div class="error-box" id="scError" hidden></div>
+<div class="card">
+  <div class="chart-head">
+    <div class="run-row">
+      <button class="btn-primary" id="scRun">Run scan now</button>
+      <span class="tag" id="scStatus">NO SCAN YET</span>
+      <span class="muted" id="scMeta"></span>
+    </div>
+  </div>
+  <p class="muted">Stage 1 pre-screens every instrument cheaply. Stage 2 runs the full central AI on the top candidates only. Pre-screen scores decide where to look; they are not signals. Click a row for details.</p>
+  <div class="table-wrap">
+    <table class="mtf-table">
+      <thead>
+        <tr><th>#</th><th>Instrument</th><th>Bias</th><th>Pre-screen</th><th>Setup tags</th><th>Decision</th><th>Evidence</th></tr>
+      </thead>
+      <tbody id="scBody"></tbody>
+    </table>
+  </div>
+  <details class="evidence-details">
+    <summary id="scSkippedSummary">Skipped</summary>
+    <ul class="plain-list" id="scSkipped"></ul>
+  </details>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/scanner.js' %}"></script>
+{% endblock %}

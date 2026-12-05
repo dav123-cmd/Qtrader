@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Trading Bots{% endblock %}
+{% block content %}
+{% csrf_token %}
+<div class="sec-page">
+  <div class="sec-banner" id="bot-banner" hidden role="alert"></div>
+  <p id="bots-msg" class="sec-msg" role="status"></p>
+  <div class="sec-grid">
+    <section class="sec-card sec-wide">
+      <h2><i class="fa-solid fa-diagram-project"></i> Automation run</h2>
+      <div id="bot-pipeline"></div>
+    </section>
+    <section class="sec-card">
+      <h2><i class="fa-solid fa-robot"></i> Paper automation</h2>
+          <section class="sec-card">
+      <h2><i class="fa-solid fa-link"></i> Alpaca mirror (paper)</h2>
+      <p class="sec-note">Optional. When automation places an internal paper order for a US stock, a scaled-down matching order is also sent to your Alpaca paper account. Paper money only.</p>
+      <div id="bot-mirror"></div>
+    </section>
+    <section class="sec-card sec-wide"><h2><i class="fa-solid fa-receipt"></i> Mirrored orders</h2><div id="bot-mirror-orders"></div></section>
+      <p class="sec-note">Automation only proposes positions from scan signals into your internal paper account. It never sends Alpaca orders, and live trading is not implemented.</p>
+      <div id="bot-automation"></div>
+    </section>
+    <section class="sec-card"><h2><i class="fa-solid fa-sliders"></i> Rules in force</h2><ul id="bot-rules" class="sec-list"></ul>
+         <div id="bot-rules-form"></div>
+    <p class="sec-note">The list above comes from server settings. The limits below can only make the bot stricter than those settings, never looser. Risk limits are on the <a href="/risk/">Risk page</a>.</p>
+    <section class="sec-card"><h2><i class="fa-solid fa-circle-check"></i> Validated strategies</h2><ul id="bot-strategies" class="sec-list"></ul></section>
+    <section class="sec-card sec-wide"><h2><i class="fa-solid fa-chart-simple"></i> Results</h2><div id="bot-results"></div></section>
+    <section class="sec-card sec-wide"><h2><i class="fa-solid fa-clock-rotate-left"></i> Activity from scans</h2><div id="bot-activity"></div></section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/bots.js' %}"></script>{% endblock %}

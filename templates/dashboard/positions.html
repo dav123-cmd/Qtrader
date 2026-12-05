@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Active Positions{% endblock %}
+{% block content %}
+<div class="error-box" id="psError" hidden></div>
+
+<div class="card">
+  <div class="chart-head">
+    <span class="chart-title"><i class="fa-solid fa-hand-pointer"></i> Operating mode</span>
+    <button class="btn-danger" id="psCloseAll" type="button">Close all positions</button>
+  </div>
+  <label class="bell-pref"><input type="checkbox" id="psAuto">
+    Automation (Mode B): place paper orders for risk-approved scan signals without asking me</label>
+  <p class="muted" id="psModeNote"></p>
+  <p class="muted">Paper trading only: no real money is involved. Orders fill at the next candle's open plus a spread, so a new order can show as "working" for up to about two hours until that candle has closed in the data.</p>
+</div>
+
+<div class="card spaced">
+  <div class="chart-head"><span class="chart-title">Awaiting your approval</span></div>
+  <div class="table-wrap"><table class="mtf-table">
+    <thead><tr><th>Setup</th><th>Entry</th><th>Stop</th><th>Target</th><th>Size</th><th>Risk</th><th>Expires</th><th>Decision</th></tr></thead>
+    <tbody id="psPending"></tbody></table></div>
+</div>
+
+<div class="card spaced">
+  <div class="chart-head"><span class="chart-title">Orders waiting to fill</span></div>
+  <div class="table-wrap"><table class="mtf-table">
+    <thead><tr><th>Setup</th><th>Planned entry</th><th>Stop</th><th>Target</th><th>Size</th><th>Approved</th><th></th></tr></thead>
+    <tbody id="psWorking"></tbody></table></div>
+</div>
+
+<div class="card spaced">
+  <div class="chart-head"><span class="chart-title">Open positions</span></div>
+  <div class="table-wrap"><table class="mtf-table">
+    <thead><tr><th>Setup</th><th>Filled at</th><th>Stop</th><th>Target</th><th>Size</th><th>Candles</th><th></th></tr></thead>
+    <tbody id="psOpen"></tbody></table></div>
+</div>
+
+<div class="card spaced">
+  <div class="chart-head"><span class="chart-title">Recently finished</span></div>
+  <div class="table-wrap"><table class="mtf-table">
+    <thead><tr><th>Setup</th><th>Status</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody id="psRecent"></tbody></table></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/positions.js' %}"></script>
+{% endblock %}

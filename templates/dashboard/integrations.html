@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Integrations{% endblock %}
+{% block content %}
+{% csrf_token %}
+<div class="sec-page">
+  <p id="int-msg" class="sec-msg" role="status"></p>
+  <label class="sec-field"><input type="checkbox" id="only-working"> Show only working connections</label>
+  <div class="sec-grid">
+    <section class="sec-card sec-wide">
+      <h2><i class="fa-solid fa-building-columns"></i> Fintech and market data <span class="sec-badge" id="sum-providers"></span></h2>
+      <ul id="int-providers" class="sec-list"></ul>
+    </section>
+    <section class="sec-card sec-wide">
+      <h2><i class="fa-solid fa-link"></i> Broker connections <span class="sec-badge" id="sum-brokers"></span></h2>
+      <ul id="int-brokers" class="sec-list"></ul>
+      <p class="sec-note" id="int-brokers-note"></p>
+      <a class="sec-btn" href="/execution/">Manage broker connections</a>
+    </section>
+    <section class="sec-card sec-wide">
+      <h2><i class="fa-solid fa-vial"></i> Last test</h2>
+      <div id="int-test"><p class="sec-note">Press Test now on any row.</p></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/integrations.js' %}"></script>{% endblock %}

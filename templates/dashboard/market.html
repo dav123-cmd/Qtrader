@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | {{ section.title }}{% endblock %}
+{% block content %}
+<div id="marketRoot" data-market="{{ market }}">
+  <div class="error-box" id="marketError" hidden></div>
+  <div class="card">
+    <div class="chart-head">
+      <div class="controls">
+        <select id="symbolSelect" aria-label="Instrument"></select>
+        <select id="timeframeSelect" aria-label="Timeframe">
+          <option value="1m">1m</option>
+          <option value="5m">5m</option>
+          <option value="15m">15m</option>
+          <option value="30m">30m</option>
+          <option value="1h" selected>1h</option>
+          <option value="4h">4h</option>
+          <option value="1d">1d</option>
+          <option value="1w">1w</option>
+        </select>
+        <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+      <span class="tag" id="dataBadge">LOADING</span>
+    </div>
+
+    <div class="stats">
+      <div><span class="muted">Latest price</span>
+        <strong id="livePrice">--</strong> <span class="tag" id="quoteTag"></span></div>
+      <div><span class="muted">Last closed candle</span><strong id="lastClose">--</strong></div>
+      <div><span class="muted">Candles</span><strong id="candleCount">--</strong></div>
+      <div><span class="muted">Source</span><strong id="sourceInfo">--</strong></div>
+      <div><span class="muted">Data quality</span><strong id="qualityInfo">--</strong></div>
+    </div>
+
+    <div class="chart-box tall"><canvas id="marketChart"></canvas></div>
+    <p class="muted">Times are UTC. Weekend and holiday gaps are normal for forex, stocks, commodities and indices.</p>
+    {% if market == "commodities" %}
+    <p class="muted">Commodity prices are front-month futures contracts from Yahoo (for example GC=F for gold), not spot prices, and can jump when contracts roll over.</p>
+    {% elif market == "forex" %}
+    <p class="muted">Yahoo does not provide real forex volume, so volume is shown as zero.</p>
+    {% elif market == "indices" %}
+    <p class="muted">These are index values, not tradable instruments. Volume is often zero.</p>
+    {% elif market == "stocks" %}
+    <p class="muted">US stock data is delayed and only updates while the US market is open.</p>
+    {% endif %}
+  </div>
+
+  <div class="card spaced" id="liveCard">
+    <div class="chart-head">
+      <span class="chart-title"><i class="fa-solid fa-bolt"></i> Live chart <small class="muted" id="liveFeed"></small></span>
+      <span><strong id="livePriceTick">--</strong> <span class="sec-badge warn" id="liveStatus">Starting</span></span>
+    </div>
+    <div id="liveChart" style="height:420px"></div>
+    <p class="muted" id="liveNote"></p>
+    <p class="muted" id="liveFresh"></p>
+    <p class="muted">Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</p>
+  </div>
+
+  <div class="card spaced">
+    <div class="chart-head">
+      <span class="chart-title"><i class="fa-solid fa-wave-square"></i> Technical summary</span>
+      <span class="muted" id="taMeta"></span>
+    </div>
+    
+    <div class="stats">
+      <div><span class="muted">Trend (EMA 20/50)</span><strong id="taTrend">--</strong></div>
+      <div><span class="muted">RSI (14)</span><strong id="taRsi">--</strong></div>
+      <div><span class="muted">MACD (12, 26, 9)</span><strong id="taMacd">--</strong></div>
+      <div><span class="muted">Bollinger (20, 2)</span><strong id="taBoll">--</strong></div>
+      <div><span class="muted">ATR (14)</span><strong id="taAtr">--</strong></div>
+      <div><span class="muted">Stochastic (14, 3, 3)</span><strong id="taStoch">--</strong></div>
+      <div><span class="muted">ADX (14)</span><strong id="taAdx">--</strong></div>
+      <div><span class="muted">VWAP (UTC day)</span><strong id="taVwap">--</strong></div>
+      <div><span class="muted">Ichimoku (9, 26, 52)</span><strong id="taIchi">--</strong></div>
+      <div><span class="muted">Fibonacci (100 candles)</span><strong id="taFib">--</strong></div>
+      <div><span class="muted">Volume</span><strong id="taVolume">--</strong></div>
+      <div><span class="muted">Volatility</span><strong id="taVolatility">--</strong></div>
+
+    </div>
+
+  </div>
+
+  <div class="card spaced">
+    <div class="chart-head">
+      <span class="chart-title"><i class="fa-solid fa-diagram-project"></i> Market structure</span>
+      <span class="muted" id="msMeta"></span>
+    </div>
+    <div class="stats">
+      <div><span class="muted">Structure trend</span><strong id="msTrend">--</strong></div>
+      <div><span class="muted">Last break</span><strong id="msEvent">--</strong></div>
+      <div><span class="muted">Swings (highs / lows)</span><strong id="msSwings">--</strong></div>
+      <div><span class="muted">Nearest support</span><strong id="msSupport">--</strong></div>
+      <div><span class="muted">Nearest resistance</span><strong id="msResistance">--</strong></div>
+      <div><span class="muted">Unfilled fair value gaps</span><strong id="msFvg">--</strong></div>
+      <div><span class="muted">Supply / demand zones</span><strong id="msZones">--</strong></div>
+      <div><span class="muted">Liquidity (equal highs/lows)</span><strong id="msLiquidity">--</strong></div>
+    </div>
+    <p class="muted">Rule-based readings from closed candles. Levels and zones are approximations, not guarantees, and not trade signals.</p>
+  </div>
+    
+
+
+  <div class="card spaced">
+    <div class="chart-head">
+      <span class="chart-title"><i class="fa-solid fa-sitemap"></i> Multi-timeframe</span>
+      <span class="muted" id="mtfMeta"></span>
+    </div>
+    <div class="stats">
+      <div><span class="muted">Alignment</span><strong id="mtfAlign">--</strong></div>
+      <div><span class="muted">Weighted bias</span><strong id="mtfBias">--</strong></div>
+      <div><span class="muted">Lower vs higher timeframes</span><strong id="mtfRelation">--</strong></div>
+    </div>
+    <div class="table-wrap">
+      <table class="mtf-table">
+        <thead>
+          <tr><th>Timeframe</th><th>Role</th><th>Bias</th><th>Score</th><th>Bull / bear votes</th><th>Last break</th></tr>
+        </thead>
+        <tbody id="mtfBody"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="mtfSummary"></p>
+    <p class="muted">Bias combines EMA trend, structure, MACD, Ichimoku cloud and DI direction on each timeframe. Higher timeframes carry more weight. This is evidence for the central AI, not a trade signal.</p>
+  </div>
+
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{% static 'js/qt-charts.js' %}"></script>
+<script src="{% static 'js/market.js' %}"></script>
+<script src="{% static 'vendor/lightweight-charts.standalone.production.js' %}"></script>
+<script src="{% static 'js/live-chart.js' %}"></script>
+{% endblock %}

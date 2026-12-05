@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Trading Signals{% endblock %}
+{% block content %}
+<div class="error-box" id="sgError" hidden></div>
+<div class="card">
+  <div class="chart-head"><span class="chart-title"><i class="fa-solid fa-chart-simple"></i> Forward test of the system's own signals</span></div>
+  <div class="stats">
+    <div><span class="muted">Resolved signals</span><strong id="sgResolved">--</strong></div>
+    <div><span class="muted">Target hits</span><strong id="sgHits">--</strong></div>
+    <div><span class="muted">Stop hits</span><strong id="sgStops">--</strong></div>
+    <div><span class="muted">Expired</span><strong id="sgExpired">--</strong></div>
+    <div><span class="muted">Hit rate</span><strong id="sgHitRate">--</strong></div>
+    <div><span class="muted">Mean R per signal</span><strong id="sgMeanR">--</strong></div>
+    <div><span class="muted">Still open</span><strong id="sgOpen">--</strong></div>
+  </div>
+  <p class="muted" id="sgNote"></p>
+  <p class="muted">A signal is a BUY or SELL produced by a scan. Its outcome assumes a fill at the planned entry, with no spread or slippage, so real results would be somewhat worse. These are signals, not positions.</p>
+</div>
+<div class="card spaced">
+  <div class="table-wrap">
+    <table class="mtf-table">
+      <thead>
+        <tr><th>Time (UTC)</th><th>Instrument</th><th>Action</th><th>Evidence</th><th>Entry</th><th>Stop</th><th>Target</th><th>Status</th><th>Result</th></tr>
+      </thead>
+      <tbody id="sgBody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/signals.js' %}"></script>
+{% endblock %}

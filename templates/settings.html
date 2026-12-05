@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% csrf_token %}
+<div class="sec-page">
+  <h1><i class="fa-solid fa-shield-halved"></i> Settings: Security</h1>
+  <div id="sec-banner" class="sec-banner" hidden role="alert">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    Two-factor authentication is required. Set it up below to unlock the rest of the system.
+  </div>
+  <p id="sec-msg" class="sec-msg" role="status"></p>
+
+  <div class="sec-grid">
+        <section class="sec-card"><h2><i class="fa-solid fa-server"></i> System status</h2><ul id="sys-status" class="sec-list"></ul></section>
+    <section class="sec-card"><h2><i class="fa-solid fa-list-check"></i> Security checklist</h2><ul id="sec-checks" class="sec-list"></ul></section>
+
+    <section class="sec-card">
+      <h2><i class="fa-solid fa-mobile-screen-button"></i> Two-factor authentication</h2>
+      <p id="tfa-status"></p>
+      <div id="tfa-actions"></div>
+      <div id="tfa-setup" hidden></div>
+      <div id="tfa-codes" hidden></div>
+    </section>
+
+    <section class="sec-card">
+      <h2><i class="fa-solid fa-key"></i> Change password</h2>
+      <div id="pw-form"></div>
+    </section>
+
+    <section class="sec-card">
+      <h2><i class="fa-solid fa-laptop"></i> Active sessions</h2>
+      <ul id="sessions" class="sec-list"></ul>
+      <button id="revoke-others" class="sec-btn" type="button"><i class="fa-solid fa-right-from-bracket"></i> Sign out other devices</button>
+    </section>
+
+    <section class="sec-card">
+      <h2><i class="fa-solid fa-vault"></i> Encrypted vault</h2>
+      <p class="sec-note">Values are encrypted and never shown again. Only the last four characters are kept as a hint.</p>
+      <ul id="secrets" class="sec-list"></ul>
+      <div id="secret-form"></div>
+    </section>
+
+    <section class="sec-card sec-wide">
+      <h2><i class="fa-solid fa-clipboard-list"></i> Audit log</h2>
+      <div id="audit-filter"></div>
+      <div class="sec-scroll"><table class="sec-table"><thead><tr><th>When</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="audit-body"></tbody></table></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/security.js' %}"></script>
+{% endblock %}

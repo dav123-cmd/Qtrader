@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | Trading Journal{% endblock %}
+{% block content %}
+<div class="error-box" id="jrError" hidden></div>
+<div class="card">
+  <div class="chart-head">
+    <span class="chart-title"><i class="fa-solid fa-book"></i> Paper trading results</span>
+    <select id="jrPeriod" class="num-input">
+      <option value="all">All time</option>
+      <option value="month">Last 30 days</option>
+      <option value="week">Last 7 days</option>
+    </select>
+  </div>
+  <div class="stats">
+    <div><span class="muted">Closed trades</span><strong id="jrTrades">--</strong></div>
+    <div><span class="muted">Win rate</span><strong id="jrHit">--</strong></div>
+    <div><span class="muted">Net P/L (USD)</span><strong id="jrPnl">--</strong></div>
+    <div><span class="muted">Mean R</span><strong id="jrMeanR">--</strong></div>
+    <div><span class="muted">Spread paid (USD)</span><strong id="jrSpread">--</strong></div>
+    <div><span class="muted">Exits</span><strong id="jrExits">--</strong></div>
+  </div>
+  <p class="muted" id="jrNote"></p>
+</div>
+<div class="card spaced">
+  <div class="table-wrap"><table class="mtf-table">
+    <thead><tr><th>Closed</th><th>Trade</th><th>Exit</th><th>Result</th><th>Candles</th><th>Notes</th></tr></thead>
+    <tbody id="jrBody"></tbody></table></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/journal.js' %}"></script>
+{% endblock %}

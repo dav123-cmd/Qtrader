@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QUANTUMTRADER X | Sign in</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center;
+           justify-content: center; background: #0b0f1a; color: #e6e9f0;
+           font-family: system-ui, sans-serif; }
+    .card { width: 100%; max-width: 380px; padding: 32px; background: #121829;
+            border: 1px solid #1f2a44; border-radius: 12px; }
+    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 1px; }
+    p.tag { margin: 0 0 24px; color: #7d8aa8; font-size: 13px; }
+    label { display: block; margin: 14px 0 6px; font-size: 13px; color: #9aa7c4; }
+    input { width: 100%; padding: 11px 12px; background: #0b0f1a; color: #e6e9f0;
+            border: 1px solid #263353; border-radius: 8px; font-size: 15px; }
+    button { width: 100%; margin-top: 22px; padding: 12px; background: #2f6bff;
+             color: #fff; border: 0; border-radius: 8px; font-size: 15px; cursor: pointer; }
+    .error { margin-top: 16px; padding: 10px; background: #3a1620; color: #ff8fa3;
+             border-radius: 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <form class="card" method="post">
+    {% csrf_token %}
+    <h1>QUANTUMTRADER X</h1>
+    <p class="tag">Your Personal Intelligence. Your Trading Decisions.</p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  </form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}QUANTUMTRADER X | AI Performance{% endblock %}
+{% block content %}
+<div class="sec-page">
+  <p id="perf-msg" class="sec-msg" role="status"></p>
+  <section class="sec-card sec-wide" id="perf-headline"></section>
+  <div class="sec-grid">
+    <section class="sec-card sec-wide"><h2><i class="fa-solid fa-microchip"></i> Models</h2><div id="perf-models"></div></section>
+    <section class="sec-card sec-wide"><h2><i class="fa-solid fa-sitemap"></i> Strategies</h2><div id="perf-strategies"></div></section>
+    <section class="sec-card"><h2><i class="fa-solid fa-bullseye"></i> Forward signals</h2><div id="perf-signals"></div></section>
+    <section class="sec-card"><h2><i class="fa-solid fa-chart-column"></i> Does a higher score do better?</h2>
+      <div style="height:220px"><canvas id="calChart"></canvas></div><div id="perf-cal"></div></section>
+    <section class="sec-card sec-wide"><h2><i class="fa-solid fa-book"></i> Paper trades</h2><div id="perf-journal"></div></section>
+    <section class="sec-card sec-wide"><h2><i class="fa-solid fa-flask"></i> Backtests</h2><div id="perf-backtests"></div></section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{% static 'js/performance.js' %}"></script>
+{% endblock %}
