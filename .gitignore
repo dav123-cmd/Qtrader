@@ -1,34 +1,37 @@
-data/
-celerybeat-schedule*
-.env.prod
-backups/
-staticfiles/
-desktop/
-venv/
-.env/
-.env
 @"
-
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 env/
+desktop/.venv/
 
-# Environment variables & secrets
+# Environment variables & secrets (keep .env.prod.example tracked)
 .env
 .env.*
-.env.prod.example/
-# Python cache
+!.env.prod.example
+!.env.example
+
+# Python cache & build artifacts
 __pycache__/
 *.py[cod]
+build/
+dist/
+*.egg-info/
 
-# Local databases
+# Local databases & Celery runtime files
 *.sqlite3
 db.sqlite3
-"@ | Add-Content .gitignore
+celerybeat-schedule*
 
-.env.prod.example
+# Backups, datasets, reports & logs
+backups/
+data/datasets/
+data/reports/
+*.log
 
-!.env.prod.example
-
-!.env.prod.example
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+"@ | Set-Content .gitignore
