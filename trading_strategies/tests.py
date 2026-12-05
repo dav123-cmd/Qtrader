@@ -52,25 +52,25 @@ class SimulateTests(SimpleTestCase):
                                stop_mult=1.5, target_rr=2.0, horizon=horizon, cost_r=cost)
 
     def test_target_stop_timeout_and_the_same_candle_rule(self):
-        target = self.run_sim(flat_frame(**{("high", 2): 103.2}), [0])[0]
+        target = self.run_sim(flat_frame({("high", 2): 103.2}), [0])[0]
         self.assertEqual((target["outcome"], target["r_gross"], target["r_net"]), ("target", 2.0, 1.95))
         self.assertEqual(target["exit_time"], flat_frame().index[2])
 
-        stop = self.run_sim(flat_frame(**{("low", 1): 98.4}), [0])[0]
+        stop = self.run_sim(flat_frame({("low", 1): 98.4}), [0])[0]
         self.assertEqual((stop["outcome"], stop["r_gross"]), ("stop", -1.0))
 
-        timeout = self.run_sim(flat_frame(**{("close", 3): 100.75}), [0], horizon=3)[0]
+        timeout = self.run_sim(flat_frame({("close", 3): 100.75}), [0], horizon=3)[0]
         self.assertEqual(timeout["outcome"], "timeout")
         self.assertAlmostEqual(timeout["r_gross"], 0.5)
 
-        both = self.run_sim(flat_frame(**{("high", 1): 104.0, ("low", 1): 98.0}), [0])[0]
+        both = self.run_sim(flat_frame({("high", 1): 104.0, ("low", 1): 98.0}), [0])[0]
         self.assertEqual(both["outcome"], "stop")
 
-        short = self.run_sim(flat_frame(**{("low", 2): 96.8}), [], [0])[0]
+        short = self.run_sim(flat_frame({("low", 2): 96.8}), [], [0])[0]
         self.assertEqual((short["side"], short["outcome"], short["r_gross"]), ("short", "target", 2.0))
 
     def test_only_one_trade_is_open_at_a_time(self):
-        df = flat_frame(**{("high", 2): 103.2, ("high", 5): 103.2})
+        df = flat_frame({("high", 2): 103.2, ("high", 5): 103.2})
         trades = self.run_sim(df, [0, 1, 2, 3, 4, 5])
         self.assertEqual([(t["entry_time"], t["exit_time"]) for t in trades],
                          [(df.index[0], df.index[2]), (df.index[3], df.index[5])])

@@ -347,3 +347,8 @@ PAPER = {
 }
 
 CELERY_TASK_ROUTES = {"backtesting.run_backtest": {"queue": "backtests"}}
+if TESTING:
+    os.environ["ANTHROPIC_API_KEY"] = ""  # tests must never call the real Claude API
+    for _value in list(globals().values()):  # force the rule-based responder, whatever the dict is named
+        if isinstance(_value, dict) and "RESPONDER" in _value:
+            _value["RESPONDER"] = "rule"

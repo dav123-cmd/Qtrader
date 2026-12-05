@@ -368,13 +368,16 @@ class ApiTests(TestCase):
 
     def test_automation_switch_and_close_all_confirmation(self):
         self.client.force_login(self.user)
-        on = self.client.put("/api/paper/settings/", {"automation_enabled": True}, content_type="application/json")
-        self.assertTrue(on.json()["settings"]["automation_enabled"])
+        refused = self.client.put("/api/paper/settings/", {"automation_enabled": True}, content_type="application/json")
+        self.assertEqual(refused.status_code, 400)  # turning it on needs the Trading Bots page (phrase and authenticator code)
+        self.assertIn("Trading Bots", refused.json()["detail"])
+        set_automation(self.user, True)
+        off = self.client.put("/api/paper/settings/", {"automation_enabled": False}, content_type="application/json")
+        self.assertFalse(off.json()["settings"]["automation_enabled"])
         bad = self.client.put("/api/paper/settings/", {"automation_enabled": "yes"}, content_type="application/json")
         self.assertEqual(bad.status_code, 400)
         self.assertEqual(self.post("/api/paper/close-all/").status_code, 400)
-        self.assertEqual(self.post("/api/paper/close-all/", {"confirm": True}).status_code, 200)
-
+        self.assertEqual(self.post("/api/paper/close-all/", {"confirm": True}).status_code, 200)    
 
 CATALOG = [("EURUSD", "Euro / US Dollar", "forex")]
 
