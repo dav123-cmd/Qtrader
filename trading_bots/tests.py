@@ -28,12 +28,16 @@ JSON = "application/json"
 def make_user(name="trader"):
     return User.objects.create_user(username=name, email=f"{name}@example.com", password="correct-horse-battery-1")
 
-
-def enable_2fa(user):
+def enable_2fa(user, client=None):
     t0 = time.time() - 120
     secret = two_factor.begin_setup(user)["secret"]
     two_factor.confirm_setup(user, pyotp.TOTP(secret).at(int(t0)), now=t0)
+    if client is not None:  # the logged-in test client has not typed a code, so mark its session verified
+        session = client.session
+        session["2fa_ok"] = True
+        session.save()
     return secret
+
 
 
 def make_position(user, instrument, source="scan", status="open"):
@@ -106,7 +110,7 @@ class BotsTests(TestCase):
         self.assertFalse(BotRules.objects.get(user=self.user).mirror_alpaca)
 
     def test_enable_needs_the_exact_phrase(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         resp = self.post({"enabled": True, "phrase": "enable paper automation", "code": pyotp.TOTP(secret).now()})
         self.assertEqual(resp.status_code, 400)
         self.assertFalse(self.enabled())
@@ -117,20 +121,20 @@ class BotsTests(TestCase):
         self.assertIn("two-factor", resp.json()["detail"])
 
     def test_wrong_code_does_not_enable(self):
-        enable_2fa(self.user)
+        enable_2fa(self.user, self.client)
         resp = self.post({"enabled": True, "phrase": ENABLE_PHRASE, "code": "000000"})
         self.assertEqual(resp.status_code, 400)
         self.assertFalse(self.enabled())
 
     def test_correct_phrase_and_code_enable_automation(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         resp = self.post({"enabled": True, "phrase": ENABLE_PHRASE, "code": pyotp.TOTP(secret).now()})
         self.assertEqual(resp.status_code, 200)
         self.assertTrue(resp.json()["automation"]["enabled"])
         self.assertTrue(self.enabled())
 
     def test_kill_switch_blocks_enabling(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         risk_service.get_account(self.user)
         RiskAccount.objects.filter(user=self.user).update(kill_switch=True)
         resp = self.post({"enabled": True, "phrase": ENABLE_PHRASE, "code": pyotp.TOTP(secret).now()})

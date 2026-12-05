@@ -36,11 +36,18 @@ def make_user(name="trader"):
     return User.objects.create_user(username=name, email=f"{name}@example.com", password="correct-horse-battery-1")
 
 
-def enable_2fa(user):
+
+
+def enable_2fa(user, client=None):
     t0 = time.time() - 120
     secret = two_factor.begin_setup(user)["secret"]
     two_factor.confirm_setup(user, pyotp.TOTP(secret).at(int(t0)), now=t0)
+    if client is not None:  # the logged-in test client has not typed a code, so mark its session verified
+        session = client.session
+        session["2fa_ok"] = True
+        session.save()
     return secret
+
 
 
 def make_position(user, instrument, **kw):
@@ -82,13 +89,13 @@ class MirrorSettingsTests(TestCase):
             self.assertIn(key, data)
 
     def test_enable_is_blocked_when_server_orders_are_off(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         with override_settings(BROKERS=OFF):
             resp = self.post(self.good(code=pyotp.TOTP(secret).now()))
         self.assertEqual(resp.status_code, 400)
 
     def test_enable_needs_the_exact_phrase(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         resp = self.post(self.good(phrase="enable alpaca mirror", code=pyotp.TOTP(secret).now()))
         self.assertEqual(resp.status_code, 400)
         self.assertFalse(self.row() and self.row().mirror_alpaca)
@@ -99,18 +106,18 @@ class MirrorSettingsTests(TestCase):
         self.assertIn("two-factor", resp.json()["detail"])
 
     def test_enable_rejects_a_wrong_code(self):
-        enable_2fa(self.user)
+        enable_2fa(self.user, self.client)
         self.assertEqual(self.post(self.good()).status_code, 400)
 
     def test_enable_rejects_read_only_and_foreign_connections(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         stranger = BrokerConnection.objects.create(user=make_user("other"), label="x", mode=BrokerConnection.MODE_PAPER)
         for connection_id in (self.readonly.pk, stranger.pk, 99999, "abc"):
             resp = self.post(self.good(connection_id=connection_id, code=pyotp.TOTP(secret).at(int(time.time()) + 30)))
             self.assertEqual(resp.status_code, 400, connection_id)
 
     def test_enable_succeeds_with_phrase_code_and_connection(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         resp = self.post(self.good(code=pyotp.TOTP(secret).now()))
         self.assertEqual(resp.status_code, 200)
         self.assertTrue(self.row().mirror_alpaca)
@@ -130,7 +137,7 @@ class MirrorSettingsTests(TestCase):
         self.assertFalse(self.row().mirror_alpaca)
 
     def test_kill_switch_blocks_enabling(self):
-        secret = enable_2fa(self.user)
+        secret = enable_2fa(self.user, self.client)
         risk_service.get_account(self.user)
         RiskAccount.objects.filter(user=self.user).update(kill_switch=True)
         resp = self.post(self.good(code=pyotp.TOTP(secret).now()))

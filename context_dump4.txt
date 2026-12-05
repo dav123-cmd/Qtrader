@@ -1,0 +1,307 @@
+﻿
+===== paper_trading\tests.py lines 1-70 =====
+   1: from datetime import datetime, timedelta, timezone
+   2: from types import SimpleNamespace
+   3: from unittest.mock import patch
+   4: 
+   5: from django.conf import settings
+   6: from django.contrib.auth import get_user_model
+   7: from django.test import SimpleTestCase, TestCase, override_settings
+   8: 
+   9: from ai_chatbot.models import Conversation, Message
+  10: from ai_chatbot.parser import parse
+  11: from central_intelligence.models import Decision
+  12: from market_data.models import Instrument
+  13: from market_data.types import CandleData
+  14: from market_scanner.models import ScanResult, ScanRun
+  15: from notifications.models import Notification
+  16: from risk_management.exposure import _providers, open_positions
+  17: from risk_management.models import RiskAccount
+  18: from risk_management.service import assess_decision, engage_kill_switch, get_account
+  19: from risk_management.sizing import CalculationError
+  20: from trading_journal.models import JournalEntry
+  21: 
+  22: from .engine import pnl_usd, simulate_position
+  23: from .models import PaperPosition
+  24: from .service import (PaperError, approve, cancel, close_all, close_position, ignore, open_exposures, process_positions,
+  25:                       propose, propose_from_scan, reject, set_automation)
+  26: from .tasks import process_positions_task
+  27: 
+  28: UTC = timezone.utc
+  29: APPROVED = datetime(2026, 1, 14, 8, 5, tzinfo=UTC)
+  30: 
+  31: 
+  32: def candle(hour, o, h, l, c, day=14):
+  33:     return CandleData(datetime(2026, 1, day, hour, tzinfo=UTC), o, h, l, c, 1.0)
+  34: 
+  35: 
+  36: def run(candles, side="long", stop=98.0, target=104.0, units=1000.0, spread=0.0, now=None, max_candles=24):
+  37:     return simulate_position(symbol="AAA", market="stocks", side=side, stop=stop, target=target, units=units,
+  38:                              approved_at=APPROVED, candles=candles, now=now or APPROVED + timedelta(hours=6),
+  39:                              spread_pct=spread, max_candles=max_candles)
+  40: 
+  41: 
+  42: class EngineTests(SimpleTestCase):
+  43:     def test_fill_at_the_next_open_then_target(self):
+  44:         r = run([candle(9, 100, 101, 99.5, 100.5), candle(10, 100.5, 104.5, 100, 104)])
+  45:         self.assertEqual((r["state"], r["exit_reason"], r["exit_price"], r["bars_held"]), ("closed", "target", 104, 2))
+  46:         self.assertEqual(r["fill_time"], datetime(2026, 1, 14, 9, tzinfo=UTC))
+  47:         self.assertAlmostEqual(r["pnl"], 4000.0)
+  48:         self.assertAlmostEqual(r["r_multiple"], 2.0)
+  49:         self.assertAlmostEqual(r["spread_cost"], 0.0)
+  50: 
+  51:     def test_a_candle_touching_both_levels_is_a_stop(self):
+  52:         r = run([candle(9, 100, 104.2, 97.9, 101)])
+  53:         self.assertEqual((r["exit_reason"], r["exit_price"]), ("stop", 98.0))
+  54:         self.assertAlmostEqual(r["r_multiple"], -1.0)
+  55: 
+  56:     def test_gaps_fill_at_the_open(self):
+  57:         down = run([candle(9, 100, 101, 99.5, 100.5), candle(10, 97, 97.5, 96, 96.5)])
+  58:         self.assertEqual((down["exit_reason"], down["exit_price"]), ("stop", 97))
+  59:         self.assertAlmostEqual(down["r_multiple"], -1.5)
+  60:         up = run([candle(9, 100, 101, 99.5, 100.5), candle(10, 105, 106, 104.5, 105.5)])
+  61:         self.assertEqual((up["exit_reason"], up["exit_price"]), ("target", 105))
+  62:         self.assertAlmostEqual(up["pnl"], 5000.0)
+  63: 
+  64:     def test_time_exit_at_the_close_of_the_last_candle(self):
+  65:         candles = [candle(9, 100, 101, 99, 100), candle(10, 100, 101, 99, 100), candle(11, 100, 101, 99, 101)]
+  66:         r = run(candles, max_candles=3)
+  67:         self.assertEqual((r["exit_reason"], r["exit_price"], r["bars_held"]), ("timeout", 101, 3))
+  68:         self.assertEqual(r["exit_time"], datetime(2026, 1, 14, 12, tzinfo=UTC))
+  69:         self.assertAlmostEqual(r["r_multiple"], 0.5)
+  70: 
+
+===== paper_trading\tests.py lines 235-262 =====
+ 235:         self.assertEqual((position.status, position.exit_reason), ("closed", "stop"))
+ 236:         self.assertAlmostEqual(position.pnl, 16000 * (1.0820 - 1.0851085), places=2)
+ 237:         self.assertAlmostEqual(position.r_multiple, -1.0, places=3)
+ 238:         account = get_account(self.user)
+ 239:         self.assertEqual(account.consecutive_losses, 1)
+ 240:         self.assertLess(account.equity, 10000)
+ 241:         note = Notification.objects.get(title__startswith="Stop-loss triggered")
+ 242:         self.assertEqual(note.severity, "warning")
+ 243: 
+ 244:     def test_orders_open_and_stale_things_expire(self):
+ 245:         position = self.working()
+ 246:         quiet = [candle(9, 1.0850, 1.0860, 1.0840, 1.0855), candle(10, 1.0855, 1.0860, 1.0845, 1.0850)]
+ 247:         summary = process_positions(candle_source=lambda i: quiet, now=NOW + timedelta(hours=3))
+ 248:         position.refresh_from_db()
+ 249:         self.assertEqual((summary["opened"], position.status, position.bars_held), (1, "open", 2))
+ 250:         self.assertTrue(Notification.objects.filter(title__startswith="Paper position opened").exists())
+ 251: 
+ 252:         stale = propose(self.user, make_decision(self.user, symbol="GBPUSD", entry=1.27, stop=1.267, target=1.276), now=NOW)
+ 253:         process_positions(candle_source=lambda i: quiet, now=NOW + timedelta(hours=5))
+ 254:         stale.refresh_from_db()
+ 255:         self.assertEqual((stale.status, stale.reason), ("expired", "The proposal was not approved in time."))
+ 256: 
+ 257:         no_data = self.working(make_decision(self.user, symbol="USDCAD", entry=1.35, stop=1.347, target=1.356))
+ 258:         process_positions(candle_source=lambda i: [], now=NOW + timedelta(hours=4))
+ 259:         no_data.refresh_from_db()
+ 260:         self.assertEqual(no_data.status, "expired")
+ 261: 
+ 262:     def test_the_emergency_stop_cancels_unfilled_orders_only(self):
+
+===== paper_trading\tests.py lines 285-305 =====
+ 285: 
+ 286:         pending = propose(self.user, make_decision(self.user, symbol="GBPUSD", entry=1.27, stop=1.267, target=1.276), now=NOW)
+ 287:         counts = close_all(self.user, candle_source=lambda i: latest, now=NOW)
+ 288:         pending.refresh_from_db()
+ 289:         self.assertEqual((counts["cancelled"], pending.status), (1, "cancelled"))
+ 290: 
+ 291:     def test_automation_is_off_by_default_and_only_affects_scan_signals(self):
+ 292:         self.assertEqual(propose(self.user, make_decision(self.user), source="scan", now=NOW).status, "pending")
+ 293:         PaperPosition.objects.all().delete()
+ 294: 
+ 295:         set_automation(self.user, True)
+ 296:         auto = propose(self.user, make_decision(self.user), source="scan", now=NOW)
+ 297:         self.assertEqual((auto.status, auto.approved_at), ("working", NOW))
+ 298:         manual = propose(self.user, make_decision(self.user, symbol="GBPUSD", entry=1.27, stop=1.267, target=1.276),
+ 299:                          source="manual", now=NOW)
+ 300:         self.assertEqual(manual.status, "pending")  # your own proposals always wait for you
+ 301: 
+ 302:     def test_proposals_from_a_scan(self):
+ 303:         run_ = ScanRun.objects.create(user=self.user, status="completed")
+ 304:         strong = make_decision(self.user, evidence=0.8)
+ 305:         weak = make_decision(self.user, symbol="GBPUSD", entry=1.27, stop=1.267, target=1.276, evidence=0.5)
+
+===== paper_trading\tests.py lines 355-380 =====
+ 355:         self.assertEqual(self.post(f"/api/paper/{position.id}/approve/", {"size_scale": 2}).status_code, 400)
+ 356:         approved = self.post(f"/api/paper/{position.id}/approve/", {"size_scale": 0.5})
+ 357:         self.assertEqual((approved.status_code, approved.json()["status"], approved.json()["lots"]), (200, "working", 0.08))
+ 358:         self.assertEqual(self.post(f"/api/paper/{position.id}/cancel/").json()["status"], "cancelled")
+ 359:         self.assertEqual(self.post(f"/api/paper/{position.id}/cancel/").status_code, 400)
+ 360: 
+ 361:         other = propose(self.user, make_decision(self.user))
+ 362:         self.assertEqual(self.post(f"/api/paper/{other.id}/reject/").json()["status"], "rejected")
+ 363:         third = propose(self.user, make_decision(self.user))
+ 364:         self.assertEqual(self.post(f"/api/paper/{third.id}/ignore/").json()["status"], "ignored")
+ 365: 
+ 366:         self.client.force_login(make_user("stranger"))
+ 367:         self.assertEqual(self.post(f"/api/paper/{third.id}/reject/").status_code, 404)
+ 368: 
+ 369:     def test_automation_switch_and_close_all_confirmation(self):
+ 370:         self.client.force_login(self.user)
+ 371:         on = self.client.put("/api/paper/settings/", {"automation_enabled": True}, content_type="application/json")
+ 372:         self.assertTrue(on.json()["settings"]["automation_enabled"])
+ 373:         bad = self.client.put("/api/paper/settings/", {"automation_enabled": "yes"}, content_type="application/json")
+ 374:         self.assertEqual(bad.status_code, 400)
+ 375:         self.assertEqual(self.post("/api/paper/close-all/").status_code, 400)
+ 376:         self.assertEqual(self.post("/api/paper/close-all/", {"confirm": True}).status_code, 200)
+ 377: 
+ 378: 
+ 379: CATALOG = [("EURUSD", "Euro / US Dollar", "forex")]
+ 380: 
+
+===== paper_trading\tests.py lines 395-418 =====
+ 395:         for text in ("Show my journal", "What is my win rate?", "How am I doing?"):
+ 396:             self.assertEqual(parse(text, CATALOG).intent, "journal_summary", text)
+ 397:         self.assertEqual(parse("Review my trading strategy", CATALOG).intent, "review")
+ 398:         self.assertEqual(parse("Position size for EURUSD balance 10000", CATALOG).intent, "position_size")
+ 399: 
+ 400:     def test_positions_and_journal_in_chat(self):
+ 401:         self.assertIn("Nothing is pending", self.say("Show my positions"))
+ 402:         self.assertIn("no closed paper trades yet", self.say("Show my journal"))
+ 403: 
+ 404:     def test_paper_trade_this_uses_the_last_decision(self):
+ 405:         self.assertIn("Analyse an instrument first", self.say("Paper trade this"))
+ 406:         decision = make_decision(self.user)
+ 407:         conversation = Conversation.objects.create(user=self.user, title="t")
+ 408:         Message.objects.create(conversation=conversation, role="assistant", content="x",
+ 409:                                data={"kind": "analysis", "instrument": "EURUSD", "decision_id": decision.id})
+ 410:         reply = self.say("Paper trade this", conversation.id)
+ 411:         self.assertIn("Paper trade proposed: long EURUSD", reply)
+ 412:         self.assertEqual(PaperPosition.objects.get().status, "pending")
+ 413:         self.assertIn("already have", self.say("Paper trade this", conversation.id))
+
+===== trading_strategies\tests.py : def flat_frame =====
+> C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:34:def flat_frame(cells=None, n=10):
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:35:    index = pd.date_range("2026-01-05", periods=n, freq="1h", tz="UTC")
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:36:    df = pd.DataFrame({"open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0}, index=index)
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:37:    for (column, position), value in (cells or {}).items():
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:38:        df.iloc[position, df.columns.get_loc(column)] = value
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:39:    return df
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:40:
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:41:
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:42:def fires(df, *positions):
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:43:    mask = pd.Series(False, index=df.index)
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:44:    mask.iloc[list(positions)] = True
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:45:    return mask
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:46:
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:47:
+  C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py:48:class SimulateTests(SimpleTestCase):
+
+===== backtesting\tests.py lines 95-125 =====
+  95:         self.assertEqual(result["metrics"]["trades"], 1)
+  96: 
+  97:     def test_an_order_is_cancelled_when_the_open_is_beyond_the_target(self):
+  98:         cells = {("open", 21): 107.0, ("high", 21): 108.0, ("close", 21): 107.0}
+  99:         result = replay({"AAA": flat(cells)}, Scripted(long_at=[20]))
+ 100:         self.assertEqual(result["cancelled"], {"gap": 1})
+ 101:         self.assertEqual(result["metrics"]["trades"], 0)
+ 102: 
+ 103:     def test_a_time_exit(self):
+ 104:         result = replay({"AAA": flat({("close", 23): 101.0})}, Scripted(long_at=[20]), max_candles=3)
+ 105:         trade = result["trades"][0]
+ 106:         self.assertEqual((trade["exit_reason"], trade["exit_price"], trade["pnl"]), ("timeout", 101.0, 33.0))
+ 107:         self.assertAlmostEqual(trade["r_multiple"], 0.333, places=3)
+ 108: 
+ 109:     def test_a_trade_still_open_when_the_data_ends(self):
+ 110:         result = replay({"AAA": flat(n=24)}, Scripted(long_at=[20]))
+ 111:         trade = result["trades"][0]
+ 112:         self.assertEqual((trade["exit_reason"], trade["pnl"]), ("end_of_data", 0.0))
+ 113: 
+ 114:     def test_accounting_identities_hold(self):
+ 115:         cells = {("high", 22): 107.0, ("high", 37): 105.0}
+ 116:         result = replay({"AAA": flat(cells)}, Scripted(long_at=[20, 50], short_at=[35]))
+ 117:         trades = result["trades"]
+ 118:         self.assertEqual([t["side"] for t in trades], ["long", "short", "long"])
+ 119:         self.assertEqual([t["exit_reason"] for t in trades], ["target", "stop", "timeout"])
+ 120: 
+ 121:         pnls = [t["pnl"] for t in trades]
+ 122:         self.assertAlmostEqual(result["metrics"]["final_equity"], 10000 + sum(pnls), delta=0.05)
+ 123:         wins, losses = sum(p for p in pnls if p > 0), -sum(p for p in pnls if p < 0)
+ 124:         self.assertAlmostEqual(result["metrics"]["profit_factor"], wins / losses, delta=0.05)
+ 125:         self.assertAlmostEqual(result["metrics"]["win_rate"], 1 / 3, places=3)
+
+===== backtesting\tests.py lines 170-200 =====
+ 170:                                       1.5, 2.0, 24, dict(params)))
+ 171: 
+ 172:     def masks(self, df, ctx):
+ 173:         fires = ((ctx["ema20"] > ctx["ema50"]) & (ctx["adx"] >= self.spec.params["min_adx"])).fillna(False)
+ 174:         return fires, pd.Series(False, index=df.index)
+ 175: 
+ 176: 
+ 177: GRID = {"min_adx": [0, 1000]}  # 1000 never fires, so only the first set can ever trade
+ 178: 
+ 179: 
+ 180: def drift_frames(drift):
+ 181:     return {name: drift_frame(drift, seed) for name, seed in (("A", 1), ("B", 2), ("C", 3))}
+ 182: 
+ 183: 
+ 184: class WalkForwardTests(SimpleTestCase):
+ 185:     def test_a_real_edge_is_found_and_survives_out_of_sample(self):
+ 186:         result = walk_forward(drift_frames(0.0004), ThresholdLong, GRID, train_candles=1000, test_candles=500)
+ 187:         self.assertEqual(len(result["folds"]), 4)
+ 188:         self.assertTrue(all(f["chosen"] == {"min_adx": 0} for f in result["folds"]))
+ 189:         self.assertEqual(result["verdict"], "promising", result["problems"])
+ 190:         self.assertGreaterEqual(result["oos"]["trades"], 100)
+ 191:         self.assertEqual((result["positive_folds"], result["folds_with_trades"]), (4, 4))
+ 192:         self.assertEqual(result["parameter_choices"], {json.dumps({"min_adx": 0}, sort_keys=True): 4})
+ 193:         self.assertGreater(result["efficiency"], 0)
+ 194: 
+ 195:     def test_no_edge_is_not_promising(self):
+ 196:         result = walk_forward(drift_frames(0.0), ThresholdLong, GRID, train_candles=1000, test_candles=500)
+ 197:         self.assertEqual(result["verdict"], "no robust edge")
+ 198:         self.assertTrue(any("not positive" in p for p in result["problems"]))
+ 199: 
+ 200:     def test_too_little_history_is_refused(self):
+
+===== backtesting\engine.py : end_of_data|timeout =====
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\engine.py:210:                result = {**result,
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\engine.py:211:                          **close_metrics(symbol, order["market"], order["side"], sizing["units"],
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\engine.py:212:                                          result["fill_price"], result["open_price"], order["stop"], last.close),
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\engine.py:213:                          "exit_price": last.close, "exit_reason": "end_of_data",
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\engine.py:214:                          "exit_time": last.timestamp + timedelta(seconds=self.config.candle_seconds)}
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\engine.py:215:            self.positions.append({
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\engine.py:216:                "symbol": symbol, "market": order["market"], "side": order["side"], "units": sizing["units"],
+
+===== backtesting\walkforward.py : not positive|problems =====
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:90:                  if in_sample_mean and in_sample_mean > 0 and stats["mean_r"] is not None else None)
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:91:
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:92:    problems = []
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:93:    if stats["trades"] < MIN_OOS_TRADES:
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:94:        problems.append(f"only {stats['trades']} out-of-sample trades (need {MIN_OOS_TRADES})")
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:95:    if stats["mean_r"] is None or stats["mean_r"] <= 0:
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:96:        problems.append("out-of-sample net mean R is not positive")
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:97:    if stats["t_stat"] is None or stats["t_stat"] < MIN_T:
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:98:        problems.append(f"out-of-sample t-statistic below {MIN_T}")
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:99:    if not traded or len(positive) / len(traded) < MIN_POSITIVE_FOLDS:
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:100:        problems.append(f"fewer than {MIN_POSITIVE_FOLDS:.0%} of folds were profitable out of sample")
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:101:
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:102:    choices = {}
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:106:            choices[key] = choices.get(key, 0) + 1
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:107:
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:108:    return {"kind": "walk_forward", "verdict": "promising" if not problems else "no robust edge",
+> C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:109:            "problems": problems, "oos": stats, "efficiency": efficiency,
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:110:            "in_sample_mean_r": in_sample_mean, "positive_folds": len(positive), "folds_with_trades": len(traded),
+  C:\Users\kingk\QUANTUMTRADER_X\backtesting\walkforward.py:111:            "parameter_choices": choices, "folds": folds, "grid": grid, "combos": len(combos),
+
+===== ai_chatbot\*.py : ANTHROPIC|CHATBOT_RESPONDER =====
+> C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\claude_responder.py:5:import anthropic
+  C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\claude_responder.py:6:from django.conf import settings
+> C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\claude_responder.py:30:            self._client = anthropic.Anthropic(
+  C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\claude_responder.py:31:                timeout=float(self._config().get("CLAUDE_TIMEOUT_SECONDS", 20)),
+> C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\claude_responder.py:62:        if self._client is None and not os.getenv("ANTHROPIC_API_KEY"):
+> C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\claude_responder.py:63:            self.info["fallback"] = "no ANTHROPIC_API_KEY is configured"
+  C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\claude_responder.py:64:            return base
+> C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\test_claude.py:121:        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}):
+  C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\test_claude.py:122:            responder = ClaudeResponder()
+> C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\test_claude.py:125:        self.assertIn("ANTHROPIC_API_KEY", responder.info["fallback"])
+  C:\Users\kingk\QUANTUMTRADER_X\ai_chatbot\test_claude.py:126:        self.assertEqual(LlmCall.objects.count(), 0)
+
+===== config\settings.py : ANTHROPIC|CHATBOT_RESPONDER|LOGIN_URL =====
+> C:\Users\kingk\QUANTUMTRADER_X\config\settings.py:178:LOGIN_URL = "accounts:login"
+  C:\Users\kingk\QUANTUMTRADER_X\config\settings.py:179:LOGIN_REDIRECT_URL = "dashboard:overview"
+> C:\Users\kingk\QUANTUMTRADER_X\config\settings.py:293:    "RESPONDER": os.getenv("CHATBOT_RESPONDER", "rule"),   # "rule" or "claude"
+  C:\Users\kingk\QUANTUMTRADER_X\config\settings.py:294:    "CLAUDE_MODEL": os.getenv("CLAUDE_MODEL", "claude-haiku-5-5"),
+

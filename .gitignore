@@ -35,3 +35,7 @@ Thumbs.db
 .vscode/
 .idea/
 "@ | Set-Content .gitignore
+
+failure.txt
+text_output.txt
+content_dump4.txt

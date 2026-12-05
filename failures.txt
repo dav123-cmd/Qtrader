@@ -1,0 +1,287 @@
+﻿ERROR: test_reset_2fa_disables (accounts.tests_security.CommandTests.test_reset_2fa_disables)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\management\__init__.py", line 110, in call_command
+    app_name = get_commands()[command_name]
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'reset_2fa'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\accounts\tests_security.py", line 403, in test_reset_2fa_disables
+    call_command("reset_2fa", user.username, stdout=StringIO())
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\management\__init__.py", line 112, in call_command
+    raise CommandError("Unknown command: %r" % command_name)
+django.core.management.base.CommandError: Unknown command: 'reset_2fa'
+
+----------
+ERROR: test_automation_switch_and_close_all_confirmation (paper_trading.tests.ApiTests.test_automation_switch_and_close_all_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\paper_trading\tests.py", line 372, in test_automation_switch_and_close_all_confirmation
+    self.assertTrue(on.json()["settings"]["automation_enabled"])
+                    ~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'settings'
+
+----------
+ERROR: test_automation_is_off_by_default_and_only_affects_scan_signals (paper_trading.tests.ServiceTests.test_automation_is_off_by_default_and_only_affects_scan_signals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\paper_trading\tests.py", line 298, in test_automation_is_off_by_default_and_only_affects_scan_signals
+    manual = propose(self.user, make_decision(self.user, symbol="GBPUSD", entry=1.27, stop=1.267, target=1.276),
+                     source="manual", now=NOW)
+  File "C:\Users\kingk\QUANTUMTRADER_X\paper_trading\service.py", line 113, in propose
+    raise _risk_error(verdict)
+paper_trading.service.PaperError: The risk engine rejected this trade: Too much correlated exposure: 1 open position(s) are already short USD (limit 1).
+
+----------
+ERROR: test_orders_open_and_stale_things_expire (paper_trading.tests.ServiceTests.test_orders_open_and_stale_things_expire)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\paper_trading\tests.py", line 252, in test_orders_open_and_stale_things_expire
+    stale = propose(self.user, make_decision(self.user, symbol="GBPUSD", entry=1.27, stop=1.267, target=1.276), now=NOW)
+  File "C:\Users\kingk\QUANTUMTRADER_X\paper_trading\service.py", line 113, in propose
+    raise _risk_error(verdict)
+paper_trading.service.PaperError: The risk engine rejected this trade: Too much correlated exposure: 1 open position(s) are already short USD (limit 1).
+
+----------
+ERROR: test_compose_publishes_no_database_or_redis_ports (dashboard.tests_deploy.DeployFileTests.test_compose_publishes_no_database_or_redis_ports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\dashboard\tests_deploy.py", line 192, in test_compose_publishes_no_database_or_redis_ports
+    text = self.read("docker-compose.prod.yml")
+  File "C:\Users\kingk\QUANTUMTRADER_X\dashboard\tests_deploy.py", line 189, in read
+    return (self.root / name).read_text(encoding="utf-8")
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\pathlib\__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\pathlib\__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\kingk\\QUANTUMTRADER_X\\docker-compose.prod.yml'
+
+----------
+ERROR: test_script_calls_both_endpoints (dashboard.tests_integrations.IntegrationsFileChecks.test_script_calls_both_endpoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\dashboard\tests_integrations.py", line 224, in test_script_calls_both_endpoints
+    text = (Path(settings.BASE_DIR) / "static" / "js" / "integrations.js").read_text(encoding="utf-8")
+  File "C:\Python315\Lib\pathlib\__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\pathlib\__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\kingk\\QUANTUMTRADER_X\\static\\js\\integrations.js'
+
+----------
+ERROR: test_only_one_trade_is_open_at_a_time (trading_strategies.tests.SimulateTests.test_only_one_trade_is_open_at_a_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py", line 73, in test_only_one_trade_is_open_at_a_time
+    df = flat_frame(**{("high", 2): 103.2, ("high", 5): 103.2})
+TypeError: keywords must be strings
+
+----------
+ERROR: test_target_stop_timeout_and_the_same_candle_rule (trading_strategies.tests.SimulateTests.test_target_stop_timeout_and_the_same_candle_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_strategies\tests.py", line 55, in test_target_stop_timeout_and_the_same_candle_rule
+    target = self.run_sim(flat_frame(**{("high", 2): 103.2}), [0])[0]
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: keywords must be strings
+
+----------
+FAIL: test_admin_login_goes_through_normal_login (accounts.tests_security.LoginFlowTests.test_admin_login_goes_through_normal_login)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\accounts\tests_security.py", line 210, in test_admin_login_goes_through_normal_login
+    self.assertEqual(resp.status_code, 302)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400 != 302
+
+----------
+FAIL: test_sound_configuration_has_no_failures (dashboard.tests_deploy.PreflightTests.test_sound_configuration_has_no_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\dashboard\tests_deploy.py", line 169, in test_sound_configuration_has_no_failures
+    self.assertEqual([r for r in rows if r[0] == "FAIL"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('FAIL', 'Django deploy checks', 'mail.E001')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+('FAIL', 'Django deploy checks', 'mail.E001')
+
+- [('FAIL', 'Django deploy checks', 'mail.E001')]
++ []
+
+----------
+FAIL: test_paper_trade_this_uses_the_last_decision (paper_trading.tests.ChatTests.test_paper_trade_this_uses_the_last_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\paper_trading\tests.py", line 413, in test_paper_trade_this_uses_the_last_decision
+    self.assertIn("already have", self.say("Paper trade this", conversation.id))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'already have' not found in 'Analyse an instrument first, then say "paper trade this".'
+
+----------
+FAIL: test_correct_phrase_and_code_enable_automation (trading_bots.tests.BotsTests.test_correct_phrase_and_code_enable_automation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests.py", line 128, in test_correct_phrase_and_code_enable_automation
+    self.assertEqual(resp.status_code, 200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 200
+
+----------
+FAIL: test_enable_needs_the_exact_phrase (trading_bots.tests.BotsTests.test_enable_needs_the_exact_phrase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests.py", line 111, in test_enable_needs_the_exact_phrase
+    self.assertEqual(resp.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400
+
+----------
+FAIL: test_kill_switch_blocks_enabling (trading_bots.tests.BotsTests.test_kill_switch_blocks_enabling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests.py", line 137, in test_kill_switch_blocks_enabling
+    self.assertEqual(resp.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400
+
+----------
+FAIL: test_wrong_code_does_not_enable (trading_bots.tests.BotsTests.test_wrong_code_does_not_enable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests.py", line 122, in test_wrong_code_does_not_enable
+    self.assertEqual(resp.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400
+
+----------
+FAIL: test_enable_is_blocked_when_server_orders_are_off (trading_bots.tests_mirror.MirrorSettingsTests.test_enable_is_blocked_when_server_orders_are_off)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests_mirror.py", line 88, in test_enable_is_blocked_when_server_orders_are_off
+    self.assertEqual(resp.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400
+
+----------
+FAIL: test_enable_needs_the_exact_phrase (trading_bots.tests_mirror.MirrorSettingsTests.test_enable_needs_the_exact_phrase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests_mirror.py", line 93, in test_enable_needs_the_exact_phrase
+    self.assertEqual(resp.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400
+
+----------
+FAIL: test_enable_rejects_a_wrong_code (trading_bots.tests_mirror.MirrorSettingsTests.test_enable_rejects_a_wrong_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests_mirror.py", line 103, in test_enable_rejects_a_wrong_code
+    self.assertEqual(self.post(self.good()).status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400
+
+----------
+FAIL: test_enable_rejects_read_only_and_foreign_connections (trading_bots.tests_mirror.MirrorSettingsTests.test_enable_rejects_read_only_and_foreign_connections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests_mirror.py", line 110, in test_enable_rejects_read_only_and_foreign_connections
+    self.assertEqual(resp.status_code, 400, connection_id)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400 : 69
+
+----------
+FAIL: test_enable_succeeds_with_phrase_code_and_connection (trading_bots.tests_mirror.MirrorSettingsTests.test_enable_succeeds_with_phrase_code_and_connection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests_mirror.py", line 115, in test_enable_succeeds_with_phrase_code_and_connection
+    self.assertEqual(resp.status_code, 200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 200
+
+----------
+FAIL: test_kill_switch_blocks_enabling (trading_bots.tests_mirror.MirrorSettingsTests.test_kill_switch_blocks_enabling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests_mirror.py", line 137, in test_kill_switch_blocks_enabling
+    self.assertEqual(resp.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 != 400
+
+----------
+FAIL: test_last_scan_decisions_and_today_counts (trading_bots.tests_pipeline.PipelineTests.test_last_scan_decisions_and_today_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\tests_pipeline.py", line 121, in test_last_scan_decisions_and_today_counts
+    self.assertEqual(state["today"], {"candidates": 3, "orders": 1, "proposals": 1, "skipped": 1,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                      "mirrored": 0, "mirror_issues": 0})
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'can[27 chars]proposals': 1, 'skipped': 1, 'mirrored': 1, 'mirror_issues': 2} != {'can[27 chars]proposals': 1, 'skipped': 1, 'mirrored': 0, 'mirror_issues': 0}
+  {'candidates': 3,
+-  'mirror_issues': 2,
+?                   ^
+
++  'mirror_issues': 0,
+?                   ^
+
+-  'mirrored': 1,
+?              ^
+
++  'mirrored': 0,
+?              ^
+
+   'orders': 1,
+   'proposals': 1,
+   'skipped': 1}
+
+----------
+FAIL: test_accounting_identities_hold (backtesting.tests.EngineTests.test_accounting_identities_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\backtesting\tests.py", line 119, in test_accounting_identities_hold
+    self.assertEqual([t["exit_reason"] for t in trades], ["target", "stop", "timeout"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['target', 'stop', 'end_of_data'] != ['target', 'stop', 'timeout']
+
+First differing element 2:
+'end_of_data'
+'timeout'
+
+- ['target', 'stop', 'end_of_data']
+?                      --- ^^^^ -
+
++ ['target', 'stop', 'timeout']
+?                     +++  ^
+
+
+----------
+FAIL: test_no_edge_is_not_promising (backtesting.tests.WalkForwardTests.test_no_edge_is_not_promising)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\kingk\QUANTUMTRADER_X\backtesting\tests.py", line 198, in test_no_edge_is_not_promising
+    self.assertTrue(any("not positive" in p for p in result["problems"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 677 tests in 711.858s
+
+FAILED (failures=16, errors=8)
+Destroying test database for alias 'default'...
+
+ Bad Request (often billing/credit related): Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChiqJu4crJeFpMJVdCW2r'}
+Found 677 test(s).
+System check identified no issues (0 silenced).
+Rebuilt 1 conversation summaries.
+----------

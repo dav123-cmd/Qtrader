@@ -254,11 +254,11 @@ LOGGING = {
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
+"""MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
-}
+}"""
 
 
 REST_FRAMEWORK = {
@@ -335,8 +335,8 @@ NOTIFICATIONS = {
 }
 SIGNALS = {"HORIZON_CANDLES": 24}       # a signal expires after this many candles
 
-#EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
-#DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "quantumtrader@localhost")
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "quantumtrader@localhost")
 RISK = {"DEFAULT_EQUITY": 10000.0}  # the virtual account's starting balance (USD)
 PAPER = {
     "SPREAD_PCT": {"forex": 0.01, "crypto": 0.05, "stocks": 0.03, "indices": 0.02, "commodities": 0.03},

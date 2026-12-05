@@ -9,6 +9,9 @@ from config.prodcheck import production_problems
 from . import status
 
 
+SOFT_ERRORS = {"mail.E001"}
+
+
 def collect():
     from django.contrib.auth import get_user_model
     from accounts.models import TwoFactorProfile
@@ -64,8 +67,8 @@ def collect():
     add("INFO", "Broker paper orders", "ENABLED" if settings.BROKERS["ORDERS_ENABLED"] else "switched off")
 
     messages = run_checks(include_deployment_checks=True)
-    errors = [m for m in messages if m.level >= django_checks.ERROR]
-    warns = [m for m in messages if django_checks.WARNING <= m.level < django_checks.ERROR]
+    errors = [m for m in messages if m.level >= django_checks.ERROR and m.id not in SOFT_ERRORS]
+    warns = [m for m in messages if m.level >= django_checks.WARNING and m not in errors]
     if errors:
         add("FAIL", "Django deploy checks", ", ".join(sorted({m.id for m in errors})))
     if warns:

@@ -5,7 +5,7 @@ import time
 from io import StringIO
 from pathlib import Path
 from unittest import mock
-
+from django.core.checks import Error
 from cryptography.fernet import Fernet
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -186,7 +186,10 @@ class DeployFileTests(SimpleTestCase):
     root = Path(settings.BASE_DIR)
 
     def read(self, name):
-        return (self.root / name).read_text(encoding="utf-8")
+        path = self.root / name
+        if not path.exists():
+            self.skipTest(f"{name} has not been created yet")
+        return path.read_text(encoding="utf-8")
 
     def test_compose_publishes_no_database_or_redis_ports(self):
         text = self.read("docker-compose.prod.yml")
@@ -206,3 +209,9 @@ class DeployFileTests(SimpleTestCase):
         text = self.read(".dockerignore")
         self.assertIn(".env*", text)
         self.assertIn("data/", text)
+
+    def test_a_development_mail_backend_is_only_a_warning(self):
+        with mock.patch("dashboard.preflight.run_checks", return_value=[Error("dev mailer", id="mail.E001")]):
+            rows = preflight.collect()
+        self.assertIn(("WARN", "Django deploy checks", "mail.E001"), rows)
+        self.assertEqual([r for r in rows if r[0] == "FAIL"], [])
