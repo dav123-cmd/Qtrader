@@ -24,8 +24,8 @@ def _paper_trade(parsed, user, context):
     if decision is None:
         return {"kind": "clarify", "message": "Analyse an instrument first, then say \"paper trade this\"."}
     position = propose(user, decision)  # a refusal (risk engine, duplicate) comes back as an error message
-    return {"kind": "paper_proposal", "instrument": decision.instrument.symbol, "position": position_dict(position)}
-
+    return {"kind": "paper_proposal", "instrument": decision.instrument.symbol, "decision_id": decision.id,
+            "position": position_dict(position)}
 
 def _positions(parsed, user, context):
     return {"kind": "positions", "overview": paper_overview(user)}

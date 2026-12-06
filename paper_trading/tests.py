@@ -15,7 +15,7 @@ from market_scanner.models import ScanResult, ScanRun
 from notifications.models import Notification
 from risk_management.exposure import _providers, open_positions
 from risk_management.models import RiskAccount
-from risk_management.service import assess_decision, engage_kill_switch, get_account
+from risk_management.service import assess_decision, engage_kill_switch, get_account, update_limits
 from risk_management.sizing import CalculationError
 from trading_journal.models import JournalEntry
 
@@ -242,6 +242,7 @@ class ServiceTests(TestCase):
         self.assertEqual(note.severity, "warning")
 
     def test_orders_open_and_stale_things_expire(self):
+        update_limits(self.user, {"max_correlated": 3})  # the default conservative profile allows only one USD-short position
         position = self.working()
         quiet = [candle(9, 1.0850, 1.0860, 1.0840, 1.0855), candle(10, 1.0855, 1.0860, 1.0845, 1.0850)]
         summary = process_positions(candle_source=lambda i: quiet, now=NOW + timedelta(hours=3))
@@ -289,6 +290,7 @@ class ServiceTests(TestCase):
         self.assertEqual((counts["cancelled"], pending.status), (1, "cancelled"))
 
     def test_automation_is_off_by_default_and_only_affects_scan_signals(self):
+        update_limits(self.user, {"max_correlated": 3})  # the default conservative profile allows only one USD-short position
         self.assertEqual(propose(self.user, make_decision(self.user), source="scan", now=NOW).status, "pending")
         PaperPosition.objects.all().delete()
 
