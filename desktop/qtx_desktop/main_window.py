@@ -2,7 +2,7 @@ from PySide6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QListWidget, Q
                                QMainWindow, QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget)
 from PySide6.QtCore import QTimer
 
-
+from .widgets import plain_label
 from .api import SessionExpired
 from .config import REFRESH_SECONDS
 from .idle import IdleGuard
@@ -61,7 +61,15 @@ class MainWindow(QMainWindow):
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(0)
         row.addWidget(side)
-        row.addWidget(self.stack, 1)
+        self.banner = plain_label("")
+        self.banner.setStyleSheet("color: #ff8a8a; padding: 6px;")
+        self.banner.hide()
+        right = QWidget()
+        right_layout = QVBoxLayout(right)
+        right_layout.setContentsMargins(0, 0, 0, 0)
+        right_layout.addWidget(self.banner)
+        right_layout.addWidget(self.stack, 1)
+        row.addWidget(right, 1)
         self.setCentralWidget(central)
         self.statusBar().showMessage(f"Connected to {client.base_url}")
 
@@ -76,14 +84,17 @@ class MainWindow(QMainWindow):
 
     def _select(self, row):
         if 0 <= row < len(self.pages):
+            self.banner.hide()
             self.stack.setCurrentIndex(row)
             self.pages[row].on_activated()
 
     def handle_error(self, exc):
         if isinstance(exc, SessionExpired):
             self.lock("Your session expired. Sign in again.")
-        else:
-            self.statusBar().showMessage(str(exc), 10000)
+            return
+        self.banner.setText("This page could not load: " + str(exc))
+        self.banner.show()
+        self.statusBar().showMessage(str(exc), 10000)
 
     def _emergency_stop(self):
         answer = QMessageBox.question(
