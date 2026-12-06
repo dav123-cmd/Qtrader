@@ -1,38 +1,38 @@
 Creating test database for alias 'default'...
 E..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-.F......2026-12-06 10:55:04,906 WARNING django.request Forbidden: /api/dashboard/sample-chart/
-..2026-12-06 10:55:07,089 WARNING django.request Unauthorized: /api/security/overview/
-..2026-12-06 10:55:09,183 WARNING django.request Forbidden: /api/dashboard/sample-chart/
-...2026-12-06 10:55:13,714 WARNING django.request Bad Request: /api/security/2fa/confirm/
-.2026-12-06 10:55:15,943 WARNING django.request Bad Request: /api/security/2fa/disable/
-.2026-12-06 10:55:18,189 WARNING django.request Bad Request: /api/security/secrets/
-..2026-12-06 10:55:21,538 WARNING django.request Bad Request: /api/security/password/
-2026-12-06 10:55:23,453 WARNING django.request Bad Request: /api/security/password/
-............2026-12-06 10:55:49,044 WARNING django.request Not Found: /api/security/sessions/13/revoke/
-.....2026-12-06 10:55:54,846 WARNING django.request Too Many Requests: /api/security/secrets/
+.F......2026-12-06 11:31:13,615 WARNING django.request Forbidden: /api/dashboard/sample-chart/
+..2026-12-06 11:31:17,578 WARNING django.request Unauthorized: /api/security/overview/
+..2026-12-06 11:31:21,877 WARNING django.request Forbidden: /api/dashboard/sample-chart/
+...2026-12-06 11:31:29,825 WARNING django.request Bad Request: /api/security/2fa/confirm/
+.2026-12-06 11:31:33,724 WARNING django.request Bad Request: /api/security/2fa/disable/
+.2026-12-06 11:31:37,438 WARNING django.request Bad Request: /api/security/secrets/
+..2026-12-06 11:31:43,226 WARNING django.request Bad Request: /api/security/password/
+2026-12-06 11:31:45,044 WARNING django.request Bad Request: /api/security/password/
+............2026-12-06 11:32:22,561 WARNING django.request Not Found: /api/security/sessions/13/revoke/
+.....2026-12-06 11:32:32,638 WARNING django.request Too Many Requests: /api/security/secrets/
 ..........C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
 .C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
 .C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 10:56:08,030 WARNING django.request Not Found: /api/chat/conversations/6/
+2026-12-06 11:34:36,904 WARNING django.request Not Found: /api/chat/conversations/6/
 ..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 10:56:11,916 WARNING django.request Bad Request: /api/chat/message/
-2026-12-06 10:56:11,920 WARNING django.request Bad Request: /api/chat/message/
-2026-12-06 10:56:11,928 WARNING django.request Not Found: /api/chat/message/
-..2026-12-06 10:56:14,143 WARNING django.request Forbidden: /api/chat/message/
+2026-12-06 11:34:41,901 WARNING django.request Bad Request: /api/chat/message/
+2026-12-06 11:34:41,910 WARNING django.request Bad Request: /api/chat/message/
+2026-12-06 11:34:41,921 WARNING django.request Not Found: /api/chat/message/
+..2026-12-06 11:34:46,172 WARNING django.request Forbidden: /api/chat/message/
 ...C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
 ..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-....2026-12-06 10:56:25,956 WARNING django.request Bad Request: /api/memory/notes/
-2026-12-06 10:56:25,960 WARNING django.request Bad Request: /api/memory/notes/
-2026-12-06 10:56:27,043 WARNING django.request Not Found: /api/memory/notes/5/
-2026-12-06 10:56:27,048 WARNING django.request Forbidden: /api/memory/notes/
-..........2026-12-06 10:56:47,816 ERROR backtesting.api Could not queue backtest 1
+....2026-12-06 11:35:11,566 WARNING django.request Bad Request: /api/memory/notes/
+2026-12-06 11:35:11,574 WARNING django.request Bad Request: /api/memory/notes/
+2026-12-06 11:35:14,372 WARNING django.request Not Found: /api/memory/notes/5/
+2026-12-06 11:35:14,381 WARNING django.request Forbidden: /api/memory/notes/
+..........2026-12-06 11:35:30,356 ERROR backtesting.api Could not queue backtest 1
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\backtesting\api.py", line 103, in runs
     run_backtest_task.apply_async(kwargs={"run_id": run.id}, retry=False)
@@ -46,20 +46,20 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 ConnectionError: no redis
-2026-12-06 10:56:47,835 ERROR django.request Service Unavailable: /api/backtests/
-.2026-12-06 10:56:50,066 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,074 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,082 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,090 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,098 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,106 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,113 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,121 WARNING django.request Bad Request: /api/backtests/
-2026-12-06 10:56:50,128 WARNING django.request Bad Request: /api/backtests/
-.2026-12-06 10:56:54,304 WARNING django.request Not Found: /api/backtests/4/
-.2026-12-06 10:56:56,338 WARNING django.request Forbidden: /api/backtests/strategies/
-...2026-12-06 10:56:57,606 INFO celery.app.trace Task backtesting.run_backtest[1a3b0cf0-20e7-4488-acd1-cd973f4b3081] succeeded in 0.03358759999991889s: {'run_id': 6, 'status': 'failed'}
-2026-12-06 10:56:57,609 INFO celery.app.trace Task backtesting.run_backtest[4d7e784e-1ba6-4cd7-bf61-8111b87202b4] succeeded in 0.002063099999759288s: {'run_id': 99999, 'status': 'missing'}
+2026-12-06 11:35:30,457 ERROR django.request Service Unavailable: /api/backtests/
+.2026-12-06 11:35:32,072 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,078 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,083 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,089 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,095 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,101 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,106 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,110 WARNING django.request Bad Request: /api/backtests/
+2026-12-06 11:35:32,114 WARNING django.request Bad Request: /api/backtests/
+.2026-12-06 11:35:34,492 WARNING django.request Not Found: /api/backtests/4/
+.2026-12-06 11:35:35,597 WARNING django.request Forbidden: /api/backtests/strategies/
+...2026-12-06 11:35:37,842 INFO celery.app.trace Task backtesting.run_backtest[9325b076-9d72-4035-a93e-95a015884f0f] succeeded in 1.3029288999996425s: {'run_id': 6, 'status': 'failed'}
+2026-12-06 11:35:37,844 INFO celery.app.trace Task backtesting.run_backtest[69b4057f-b0b6-455d-b8ff-af47aa710c43] succeeded in 0.001631999999517575s: {'run_id': 99999, 'status': 'missing'}
 ....C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
 .C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
@@ -68,23 +68,23 @@ ConnectionError: no redis
   mw_instance = middleware(adapted_handler)
 .C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 10:57:21,472 WARNING django.request Not Found: /api/central-ai/decisions/9999/report/
+2026-12-06 11:35:50,088 WARNING django.request Not Found: /api/central-ai/decisions/9999/report/
 ..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 10:57:27,169 WARNING django.request Forbidden: /api/central-ai/decide/
+2026-12-06 11:35:52,970 WARNING django.request Forbidden: /api/central-ai/decide/
 ..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 10:57:32,315 WARNING django.request Not Found: /api/central-ai/decide/
-2026-12-06 10:57:32,323 WARNING django.request Bad Request: /api/central-ai/decide/
-.....2026-12-06 10:57:32,441 ERROR django.request Service Unavailable: /health/ready/
-.........2026-12-06 10:57:35,231 WARNING django.request Forbidden: /api/system/status/
-.....2026-12-06 10:57:40,175 WARNING django.request Forbidden: /api/dashboard/integrations/
-...............................2026-12-06 10:58:35,263 WARNING django.request Forbidden: /api/dashboard/overview/
-..............2026-12-06 10:59:11,563 WARNING django.request Forbidden: /api/dashboard/performance/
-.......2026-12-06 10:59:27,383 WARNING django.request Bad Request: /api/market-data/candles/
-..2026-12-06 10:59:31,890 WARNING django.request Forbidden: /api/market-data/candles/
-.2026-12-06 10:59:34,066 WARNING django.request Not Found: /api/market-data/candles/
-.....................2026-12-06 10:59:40,688 ERROR market_scanner.scan Post-scan step <MagicMock name='generate_scan_alerts' id='2238200688864'> failed for scan 2
+2026-12-06 11:35:55,680 WARNING django.request Not Found: /api/central-ai/decide/
+2026-12-06 11:35:55,684 WARNING django.request Bad Request: /api/central-ai/decide/
+.....2026-12-06 11:35:55,787 ERROR django.request Service Unavailable: /health/ready/
+.........2026-12-06 11:35:58,287 WARNING django.request Forbidden: /api/system/status/
+.....2026-12-06 11:36:01,239 WARNING django.request Forbidden: /api/dashboard/integrations/
+...............................2026-12-06 11:36:48,121 WARNING django.request Forbidden: /api/dashboard/overview/
+..............2026-12-06 11:37:07,396 WARNING django.request Forbidden: /api/dashboard/performance/
+.......2026-12-06 11:37:17,683 WARNING django.request Bad Request: /api/market-data/candles/
+..2026-12-06 11:37:21,656 WARNING django.request Forbidden: /api/market-data/candles/
+.2026-12-06 11:37:23,903 WARNING django.request Not Found: /api/market-data/candles/
+.....................2026-12-06 11:37:30,939 ERROR market_scanner.scan Post-scan step <MagicMock name='generate_scan_alerts' id='2932177449184'> failed for scan 2
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\scan.py", line 127, in _after_scan
     step(run)
@@ -98,8 +98,8 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 RuntimeError: boom
-.2026-12-06 10:59:44,065 INFO celery.app.trace Task market_scanner.track_signals[ff85502a-e6f6-40d9-888c-54b4c829b04c] succeeded in 0.00015150000035646372s: {'resolved': 1}
-.2026-12-06 10:59:48,240 ERROR market_scanner.scan Scan 3 failed
+.2026-12-06 11:37:32,888 INFO celery.app.trace Task market_scanner.track_signals[8d483e24-fadf-49f9-84a4-6a105dd20b77] succeeded in 0.0002462999991621473s: {'resolved': 1}
+.2026-12-06 11:37:34,942 ERROR market_scanner.scan Scan 3 failed
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\scan.py", line 160, in run_scan
     _analyse_top(results, analyser, timeframe, owner, top_n, min_score)
@@ -113,7 +113,7 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 RuntimeError: worker exploded
-...2026-12-06 11:00:01,140 WARNING market_scanner.signals Could not fetch candles for AAA while tracking signals
+...2026-12-06 11:37:41,222 WARNING market_scanner.signals Could not fetch candles for AAA while tracking signals
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\signals.py", line 91, in track_signals
     fetched[symbol] = source(decision.instrument)
@@ -123,17 +123,17 @@ Traceback (most recent call last):
 market_data.providers.base.ProviderError: down
 ..C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 11:00:06,352 WARNING django.request Forbidden: /api/scanner/signals/
-.....2026-12-06 11:00:08,266 INFO celery.app.trace Task market_scanner.run_scan[d3a9652b-e739-4701-9cf9-a44dcaee1ab9] succeeded in 0.0001648000002205663s: {'run_id': 7, 'status': 'completed'}
-2026-12-06 11:00:08,267 INFO celery.app.trace Task market_scanner.run_scan[5e3b7b1e-d813-40f3-bac9-d227e4e50474] succeeded in 0.00014869999995426042s: {'skipped': 'a scan is already running'}
-..2026-12-06 11:00:08,847 ERROR market_scanner.scan Full analysis failed for BBB
+2026-12-06 11:37:45,272 WARNING django.request Forbidden: /api/scanner/signals/
+.....2026-12-06 11:37:47,686 INFO celery.app.trace Task market_scanner.run_scan[b0d0a1c7-45fa-4707-9909-780f39c16ea7] succeeded in 0.00019009999959962443s: {'run_id': 7, 'status': 'completed'}
+2026-12-06 11:37:47,686 INFO celery.app.trace Task market_scanner.run_scan[0284c171-d966-4f45-ac43-15691870adc6] succeeded in 0.00013440000020636944s: {'skipped': 'a scan is already running'}
+..2026-12-06 11:37:48,055 ERROR market_scanner.scan Full analysis failed for BBB
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\scan.py", line 95, in _analyse_top
     decision = analyser(result.instrument, timeframe, owner)
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\tests.py", line 119, in analyse
     raise RuntimeError("analysis failed")
 RuntimeError: analysis failed
-......2026-12-06 11:00:09,290 ERROR market_scanner.scan Pre-screen failed for YYY
+......2026-12-06 11:37:48,968 ERROR market_scanner.scan Pre-screen failed for YYY
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\scan.py", line 69, in _screen_all
     data = screener(instrument, now)
@@ -142,9 +142,9 @@ Traceback (most recent call last):
 RuntimeError: boom
 .C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-..2026-12-06 11:00:13,512 WARNING django.request Forbidden: /api/scanner/latest/
-..2026-12-06 11:00:15,828 WARNING django.request Conflict: /api/scanner/run/
-.2026-12-06 11:00:17,242 ERROR market_scanner.api Could not queue a scan
+..2026-12-06 11:37:55,628 WARNING django.request Forbidden: /api/scanner/latest/
+..2026-12-06 11:38:00,205 WARNING django.request Conflict: /api/scanner/run/
+.2026-12-06 11:38:02,773 ERROR market_scanner.api Could not queue a scan
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\api.py", line 74, in run
     run_scan_task.apply_async(kwargs={"trigger": "manual", "user_id": request.user.id}, retry=False)
@@ -158,8 +158,8 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 ConnectionError: no redis
-2026-12-06 11:00:17,251 ERROR django.request Service Unavailable: /api/scanner/run/
-.2026-12-06 11:00:18,800 ERROR market_scanner.scan Scan 14 failed
+2026-12-06 11:38:02,782 ERROR django.request Service Unavailable: /api/scanner/run/
+.2026-12-06 11:38:05,478 ERROR market_scanner.scan Scan 14 failed
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\scan.py", line 160, in run_scan
     _analyse_top(results, analyser, timeframe, owner, top_n, min_score)
@@ -173,7 +173,7 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 RuntimeError: boom
-..2026-12-06 11:00:21,123 ERROR market_scanner.scan Post-scan step <MagicMock name='register_signals' id='2238200683152'> failed for scan 16
+..2026-12-06 11:38:09,820 ERROR market_scanner.scan Post-scan step <MagicMock name='register_signals' id='2932177443472'> failed for scan 16
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\market_scanner\scan.py", line 127, in _after_scan
     step(run)
@@ -187,12 +187,12 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 RuntimeError: x
-..2026-12-06 11:00:25,635 WARNING django.request Not Found: /api/notifications/13/read/
-.2026-12-06 11:00:26,874 WARNING django.request Bad Request: /api/notifications/preferences/
-2026-12-06 11:00:26,882 WARNING django.request Bad Request: /api/notifications/preferences/
-2026-12-06 11:00:26,889 WARNING django.request Bad Request: /api/notifications/preferences/
-.2026-12-06 11:00:28,027 WARNING django.request Forbidden: /api/notifications/
-......2026-12-06 11:00:35,149 ERROR notifications.channels Notification channel email failed
+..2026-12-06 11:38:20,340 WARNING django.request Not Found: /api/notifications/13/read/
+.2026-12-06 11:38:22,686 WARNING django.request Bad Request: /api/notifications/preferences/
+2026-12-06 11:38:22,696 WARNING django.request Bad Request: /api/notifications/preferences/
+2026-12-06 11:38:22,708 WARNING django.request Bad Request: /api/notifications/preferences/
+.2026-12-06 11:38:25,470 WARNING django.request Forbidden: /api/notifications/
+......2026-12-06 11:38:39,590 ERROR notifications.channels Notification channel email failed
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\notifications\channels.py", line 46, in dispatch
     channel.send(notification)
@@ -206,58 +206,58 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 RuntimeError: smtp down
-......2026-12-06 11:00:44,421 WARNING django.request Bad Request: /api/paper/16/approve/
-2026-12-06 11:00:44,453 WARNING django.request Bad Request: /api/paper/16/cancel/
-2026-12-06 11:00:46,152 WARNING django.request Not Found: /api/paper/18/reject/
-.2026-12-06 11:00:48,038 WARNING django.request Bad Request: /api/paper/settings/
-2026-12-06 11:00:48,091 WARNING django.request Bad Request: /api/paper/settings/
-2026-12-06 11:00:48,098 WARNING django.request Bad Request: /api/paper/close-all/
-.2026-12-06 11:00:49,918 WARNING django.request Forbidden: /api/paper/
-.2026-12-06 11:00:51,695 WARNING django.request Bad Request: /api/paper/propose/
-2026-12-06 11:00:51,703 WARNING django.request Not Found: /api/paper/propose/
-2026-12-06 11:00:52,837 WARNING django.request Not Found: /api/paper/propose/
-..........2026-12-06 11:01:08,420 INFO celery.app.trace Task paper_trading.process_positions[bdc05f5c-59fc-4113-a362-155e8c825697] succeeded in 0.0002007000002777204s: {'closed': 2}
-.........2026-12-06 11:01:20,385 WARNING django.request Bad Request: /api/paper/settings/
-.2026-12-06 11:01:21,496 WARNING django.request Bad Request: /api/paper/settings/
+......2026-12-06 11:38:53,896 WARNING django.request Bad Request: /api/paper/16/approve/
+2026-12-06 11:38:53,951 WARNING django.request Bad Request: /api/paper/16/cancel/
+2026-12-06 11:38:56,664 WARNING django.request Not Found: /api/paper/18/reject/
+.2026-12-06 11:38:59,480 WARNING django.request Bad Request: /api/paper/settings/
+2026-12-06 11:38:59,535 WARNING django.request Bad Request: /api/paper/settings/
+2026-12-06 11:38:59,543 WARNING django.request Bad Request: /api/paper/close-all/
+.2026-12-06 11:39:02,904 WARNING django.request Forbidden: /api/paper/
+.2026-12-06 11:39:05,506 WARNING django.request Bad Request: /api/paper/propose/
+2026-12-06 11:39:05,523 WARNING django.request Not Found: /api/paper/propose/
+2026-12-06 11:39:08,180 WARNING django.request Not Found: /api/paper/propose/
+..........2026-12-06 11:39:35,446 INFO celery.app.trace Task paper_trading.process_positions[de56863d-ceb6-44c0-a049-242d39977888] succeeded in 0.00030919999971956713s: {'closed': 2}
+.........2026-12-06 11:39:57,973 WARNING django.request Bad Request: /api/paper/settings/
+.2026-12-06 11:40:00,221 WARNING django.request Bad Request: /api/paper/settings/
 ....................C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 11:01:30,923 WARNING django.request Bad Request: /api/risk/account/
-2026-12-06 11:01:30,932 WARNING django.request Bad Request: /api/risk/account/
-2026-12-06 11:01:30,941 WARNING django.request Bad Request: /api/risk/account/
-2026-12-06 11:01:30,948 WARNING django.request Bad Request: /api/risk/account/
-.2026-12-06 11:01:33,438 WARNING django.request Bad Request: /api/risk/resume/
-2026-12-06 11:01:33,445 WARNING django.request Bad Request: /api/risk/resume/
-.2026-12-06 11:01:35,690 WARNING django.request Bad Request: /api/risk/limits/
-2026-12-06 11:01:35,696 WARNING django.request Bad Request: /api/risk/limits/
-.2026-12-06 11:01:37,717 WARNING django.request Forbidden: /api/risk/
+2026-12-06 11:40:15,422 WARNING django.request Bad Request: /api/risk/account/
+2026-12-06 11:40:15,430 WARNING django.request Bad Request: /api/risk/account/
+2026-12-06 11:40:15,439 WARNING django.request Bad Request: /api/risk/account/
+2026-12-06 11:40:15,449 WARNING django.request Bad Request: /api/risk/account/
+.2026-12-06 11:40:17,671 WARNING django.request Bad Request: /api/risk/resume/
+2026-12-06 11:40:17,678 WARNING django.request Bad Request: /api/risk/resume/
+.2026-12-06 11:40:20,053 WARNING django.request Bad Request: /api/risk/limits/
+2026-12-06 11:40:20,061 WARNING django.request Bad Request: /api/risk/limits/
+.2026-12-06 11:40:22,268 WARNING django.request Forbidden: /api/risk/
 .............C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
 .C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 11:02:10,621 WARNING django.request Bad Request: /api/technical-analysis/multi-timeframe/
-.2026-12-06 11:02:12,563 WARNING django.request Bad Request: /api/technical-analysis/multi-timeframe/
-.2026-12-06 11:02:14,565 WARNING django.request Forbidden: /api/technical-analysis/multi-timeframe/
+2026-12-06 11:40:44,896 WARNING django.request Bad Request: /api/technical-analysis/multi-timeframe/
+.2026-12-06 11:40:45,992 WARNING django.request Bad Request: /api/technical-analysis/multi-timeframe/
+.2026-12-06 11:40:47,020 WARNING django.request Forbidden: /api/technical-analysis/multi-timeframe/
 ..........................C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 11:02:17,799 WARNING django.request Forbidden: /api/technical-analysis/structure/
-..2026-12-06 11:02:22,179 WARNING django.request Not Found: /api/technical-analysis/structure/
+2026-12-06 11:40:49,662 WARNING django.request Forbidden: /api/technical-analysis/structure/
+..2026-12-06 11:40:52,161 WARNING django.request Not Found: /api/technical-analysis/structure/
 ............C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 11:02:26,979 WARNING django.request Bad Request: /api/technical-analysis/analyze/
-.2026-12-06 11:02:28,112 WARNING django.request Forbidden: /api/technical-analysis/analyze/
-.2026-12-06 11:02:29,167 WARNING django.request Not Found: /api/technical-analysis/analyze/
+2026-12-06 11:40:54,656 WARNING django.request Bad Request: /api/technical-analysis/analyze/
+.2026-12-06 11:40:55,639 WARNING django.request Forbidden: /api/technical-analysis/analyze/
+.2026-12-06 11:40:57,001 WARNING django.request Not Found: /api/technical-analysis/analyze/
 .............C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-.2026-12-06 11:02:33,143 WARNING django.request Bad Request: /api/execution/connections/15/orders/
-..2026-12-06 11:02:37,477 WARNING django.request Not Found: /api/execution/connections/17/snapshot/
-.2026-12-06 11:02:39,099 WARNING django.request Forbidden: /api/execution/connections/
-...................................2026-12-06 11:03:33,666 WARNING django.request Bad Request: /api/bots/automation/
-.2026-12-06 11:03:34,856 WARNING django.request Bad Request: /api/bots/automation/
-.2026-12-06 11:03:36,234 WARNING django.request Bad Request: /api/bots/automation/
-.2026-12-06 11:03:38,470 WARNING django.request Bad Request: /api/bots/automation/
-...2026-12-06 11:03:44,614 WARNING django.request Forbidden: /api/bots/
-...2026-12-06 11:03:50,604 WARNING django.request Bad Request: /api/bots/automation/
-............2026-12-06 11:04:08,569 ERROR trading_bots.mirror Unexpected error while mirroring position 54
+.2026-12-06 11:41:00,593 WARNING django.request Bad Request: /api/execution/connections/15/orders/
+..2026-12-06 11:41:04,711 WARNING django.request Not Found: /api/execution/connections/17/snapshot/
+.2026-12-06 11:41:05,863 WARNING django.request Forbidden: /api/execution/connections/
+...................................2026-12-06 11:41:49,648 WARNING django.request Bad Request: /api/bots/automation/
+.2026-12-06 11:41:50,753 WARNING django.request Bad Request: /api/bots/automation/
+.2026-12-06 11:41:51,934 WARNING django.request Bad Request: /api/bots/automation/
+.2026-12-06 11:41:53,023 WARNING django.request Bad Request: /api/bots/automation/
+...2026-12-06 11:41:57,112 WARNING django.request Forbidden: /api/bots/
+...2026-12-06 11:42:00,795 WARNING django.request Bad Request: /api/bots/automation/
+............2026-12-06 11:42:17,356 ERROR trading_bots.mirror Unexpected error while mirroring position 54
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\mirror.py", line 50, in mirror_position
     order = exec_service.submit_order(user, conn, intent, confirm=True)
@@ -270,16 +270,16 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 RuntimeError: boom
-..2026-12-06 11:04:11,594 WARNING django.request Bad Request: /api/bots/mirror/
-.2026-12-06 11:04:12,721 WARNING django.request Bad Request: /api/bots/mirror/
-.2026-12-06 11:04:13,850 WARNING django.request Bad Request: /api/bots/mirror/
-.2026-12-06 11:04:15,092 WARNING django.request Bad Request: /api/bots/mirror/
-.2026-12-06 11:04:18,913 WARNING django.request Bad Request: /api/bots/mirror/
-2026-12-06 11:04:18,925 WARNING django.request Bad Request: /api/bots/mirror/
-2026-12-06 11:04:18,932 WARNING django.request Bad Request: /api/bots/mirror/
-2026-12-06 11:04:18,942 WARNING django.request Bad Request: /api/bots/mirror/
-..2026-12-06 11:04:21,784 WARNING django.request Bad Request: /api/bots/mirror/
-....F.2026-12-06 11:04:30,648 ERROR trading_bots.log Could not record the bot decision for scan 29
+..2026-12-06 11:42:20,064 WARNING django.request Bad Request: /api/bots/mirror/
+.2026-12-06 11:42:21,247 WARNING django.request Bad Request: /api/bots/mirror/
+.2026-12-06 11:42:22,632 WARNING django.request Bad Request: /api/bots/mirror/
+.2026-12-06 11:42:23,778 WARNING django.request Bad Request: /api/bots/mirror/
+.2026-12-06 11:42:26,011 WARNING django.request Bad Request: /api/bots/mirror/
+2026-12-06 11:42:26,020 WARNING django.request Bad Request: /api/bots/mirror/
+2026-12-06 11:42:26,028 WARNING django.request Bad Request: /api/bots/mirror/
+2026-12-06 11:42:26,035 WARNING django.request Bad Request: /api/bots/mirror/
+..2026-12-06 11:42:28,478 WARNING django.request Bad Request: /api/bots/mirror/
+....F.2026-12-06 11:42:36,422 ERROR trading_bots.log Could not record the bot decision for scan 29
 Traceback (most recent call last):
   File "C:\Users\kingk\QUANTUMTRADER_X\trading_bots\log.py", line 11, in record
     BotDecisionLog.objects.create(
@@ -297,14 +297,14 @@ Traceback (most recent call last):
   File "C:\Python315\Lib\unittest\mock.py", line 1241, in _execute_mock_call
     raise effect
 RuntimeError: db down
-................2026-12-06 11:04:49,852 WARNING django.request Bad Request: /api/bots/rules/
-.......2026-12-06 11:05:00,029 WARNING django.request Forbidden: /api/journal/
-2026-12-06 11:05:00,149 WARNING django.request Bad Request: /api/journal/
-2026-12-06 11:05:00,170 WARNING django.request Bad Request: /api/journal/15/notes/
-2026-12-06 11:05:03,496 WARNING django.request Not Found: /api/journal/15/notes/
+................2026-12-06 11:43:00,393 WARNING django.request Bad Request: /api/bots/rules/
+.......2026-12-06 11:43:15,758 WARNING django.request Forbidden: /api/journal/
+2026-12-06 11:43:15,838 WARNING django.request Bad Request: /api/journal/
+2026-12-06 11:43:15,865 WARNING django.request Bad Request: /api/journal/15/notes/
+2026-12-06 11:43:17,947 WARNING django.request Not Found: /api/journal/15/notes/
 ....C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
-2026-12-06 11:05:09,148 WARNING django.request Forbidden: /api/strategies/
+2026-12-06 11:43:29,307 WARNING django.request Forbidden: /api/strategies/
 ...........................................................................................................FF.................C:\Users\kingk\QUANTUMTRADER_X\venv\Lib\site-packages\django\core\handlers\base.py:63: UserWarning: No directory at: C:\Users\kingk\QUANTUMTRADER_X\staticfiles\
   mw_instance = middleware(adapted_handler)
 F.........................................................................................................
@@ -411,7 +411,7 @@ Traceback (most recent call last):
 AssertionError: 302 != 200 : Couldn't retrieve content: Response code was 302 (expected 200)
 
 ----------------------------------------------------------------------
-Ran 681 tests in 653.598s
+Ran 681 tests in 802.771s
 
 FAILED (failures=5, errors=1)
 Destroying test database for alias 'default'...

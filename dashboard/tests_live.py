@@ -33,7 +33,10 @@ class LiveChartTests(TestCase):
         self.assertContains(resp, 'id="priceSymbol"')
         self.assertContains(resp, 'id="priceTimeframe"')
 
+    def test_non_crypto_pages_offer_a_refresh_interval_picker(self):
+        self.assertContains(self.client.get("/forex/"), 'id="livePoll"')
 
+        
 class FileChecks(SimpleTestCase):
     def test_vendor_library_was_downloaded(self):
         self.assertTrue(VENDOR.exists(), "Run the Invoke-WebRequest download from Step 4a.")
@@ -48,8 +51,7 @@ class FileChecks(SimpleTestCase):
         text = (Path(settings.BASE_DIR) / "templates" / "dashboard" / "market.html").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r"<div[\s>]", text)), len(re.findall(r"</div>", text)))
 
-    def test_non_crypto_pages_offer_a_refresh_interval_picker(self):
-        self.assertContains(self.client.get("/forex/"), 'id="livePoll"')
+    
 
     def test_live_script_limits_the_refresh_choices(self):
         text = (Path(settings.BASE_DIR) / "static" / "js" / "live-chart.js").read_text(encoding="utf-8")

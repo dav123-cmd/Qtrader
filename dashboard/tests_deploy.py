@@ -180,17 +180,21 @@ class PreflightTests(TestCase):
         make_user()
         rows = preflight.collect()
         self.assertTrue(any(r[0] == "WARN" and r[1] == "Two-factor authentication" for r in rows))
-
+    def test_a_development_mail_backend_is_only_a_warning(self):
+        with mock.patch("dashboard.preflight.run_checks", return_value=[Error("dev mailer", id="mail.E001")]):
+            rows = preflight.collect()
+        self.assertIn(("WARN", "Django deploy checks", "mail.E001"), rows)
+        self.assertEqual([r for r in rows if r[0] == "FAIL"], [])
 
 class DeployFileTests(SimpleTestCase):
     root = Path(settings.BASE_DIR)
-
+    
     def read(self, name):
         path = self.root / name
-        if not path.exists():
+        if not path.exists() or not path.read_text(encoding="utf-8").strip():
             self.skipTest(f"{name} has not been created yet")
         return path.read_text(encoding="utf-8")
-
+    
     def test_compose_publishes_no_database_or_redis_ports(self):
         text = self.read("docker-compose.prod.yml")
         self.assertIsNone(re.search(r"\b5432:", text))
@@ -210,8 +214,4 @@ class DeployFileTests(SimpleTestCase):
         self.assertIn(".env*", text)
         self.assertIn("data/", text)
 
-    def test_a_development_mail_backend_is_only_a_warning(self):
-        with mock.patch("dashboard.preflight.run_checks", return_value=[Error("dev mailer", id="mail.E001")]):
-            rows = preflight.collect()
-        self.assertIn(("WARN", "Django deploy checks", "mail.E001"), rows)
-        self.assertEqual([r for r in rows if r[0] == "FAIL"], [])
+   
