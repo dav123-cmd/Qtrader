@@ -284,7 +284,7 @@ if REDIS_URL and "://" not in REDIS_URL:
 if not REDIS_URL:
     REDIS_URL = "redis://localhost:6379/0"
 
-print(f"[REDIS] scheme={REDIS_URL.split('://')[0]} host={REDIS_URL.split('@')[-1].split('/')[2 if '@' not in REDIS_URL else 0]}", flush=True)
+
 CELERY_BEAT_SCHEDULE_FILENAME = "/tmp/celerybeat-schedule"
 CELERY_BROKER_URL = REDIS_URL
 
