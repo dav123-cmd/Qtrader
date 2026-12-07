@@ -285,17 +285,28 @@ STORAGES = {
 BACKUP_DIR = Path(os.getenv("BACKUP_DIR", str(BASE_DIR / "backups")))
 
 
+
+REDIS_URL = (os.getenv("REDIS_URL") or "").strip().strip('"').strip("'")
+if REDIS_URL and "://" not in REDIS_URL:
+    REDIS_URL = f"redis://{REDIS_URL}"
+if not REDIS_URL:
+    REDIS_URL = "redis://localhost:6379/0"
+
+print(f"[REDIS] scheme={REDIS_URL.split('://')[0]} host={REDIS_URL.split('@')[-1].split('/')[2 if '@' not in REDIS_URL else 0]}", flush=True)
+
+CELERY_BROKER_URL = REDIS_URL
+
 def _redis_db_url(url, db):
     base = url.rstrip("/")
     head, _, tail = base.rpartition("/")
     return f"{head}/{db}" if tail.isdigit() else f"{base}/{db}"
 
-
 if not TESTING and os.getenv("CACHE_BACKEND", "locmem" if DEBUG else "redis") == "redis":
     CACHES = {"default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": _redis_db_url(os.getenv("REDIS_URL", "redis://localhost:6379/0"), 1),
+        "LOCATION": _redis_db_url(REDIS_URL, 1),
     }}
+
 
 LOGGING = {
     "version": 1, "disable_existing_loggers": False,
