@@ -178,23 +178,38 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 import os
+from urllib.parse import urlparse
 
-db_host = (os.getenv("DB_HOST") or "").strip()
+database_url = (os.getenv("DATABASE_URL") or "").strip()
+
+if database_url:
+    parsed = urlparse(database_url)
+    db_name = (parsed.path or "").lstrip("/")
+    db_user = parsed.username or ""
+    db_password = parsed.password or ""
+    db_host = parsed.hostname or "localhost"
+    db_port = str(parsed.port or 5432)
+else:
+    db_name = os.getenv("DB_NAME")
+    db_user = os.getenv("DB_USER")
+    db_password = os.getenv("DB_PASSWORD")
+    db_host = (os.getenv("DB_HOST") or "localhost").strip()
+    db_port = os.getenv("DB_PORT") or "5432"
+
 use_ssl = db_host not in ("", "localhost", "127.0.0.1", "db")
 
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("DB_NAME"),
-        "USER": os.getenv("DB_USER"),
-        "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": db_host or "localhost",
-        "PORT": os.getenv("DB_PORT") or "5432",
+        "NAME": db_name,
+        "USER": db_user,
+        "PASSWORD": db_password,
+        "HOST": db_host,
+        "PORT": db_port,
         "CONN_MAX_AGE": 600,
         "OPTIONS": {"sslmode": "require"} if use_ssl else {},
     }
 }
-
 
 
 
