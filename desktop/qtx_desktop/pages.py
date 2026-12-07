@@ -59,14 +59,14 @@ class ExplorerPage(BasePage):
         self.info.setText(f"{self.endpoint}  (loading)")
         self.runner.run(lambda: self.client.get(self.endpoint), self._show, self._failed)
 
+    def _failed(self, exc):
+        self.info.setText(f"{self.endpoint}  FAILED: {exc}")
+        self.on_error(exc)
+
     def _show(self, data):
         self._loaded = True
         self.info.setText(self.endpoint)
         self.panel.set_data(data)
-
-    def _failed(self, exc):
-        self.info.setText(f"{self.endpoint}  FAILED: {exc}")
-        self.on_error(exc)
 
 
 class ApiBrowserPage(BasePage):

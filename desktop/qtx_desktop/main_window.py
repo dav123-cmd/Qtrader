@@ -6,7 +6,7 @@ from .widgets import plain_label
 from .api import SessionExpired
 from .config import REFRESH_SECONDS
 from .idle import IdleGuard
-from .pages import ApiBrowserPage, ChatPage, ExecutionPage, ExplorerPage, OverviewPage
+from .page import ApiBrowserPage, ChatPage, ExecutionPage, ExplorerPage, OverviewPage
 from .registry import EXPLORER_PAGES
 from .shapes import pretty_json
 from .theme import icon
@@ -19,7 +19,7 @@ class MainWindow(QMainWindow):
         self.client, self.username = client, username
         self.relogin, self.lock_reason = False, ""
         self.setWindowTitle("QUANTUMTRADER X")
-        self.resize(1280, 800)
+        self.resize(1200, 680)
         self.runner = Runner(self)
 
         args = (client, self.runner, self.handle_error)

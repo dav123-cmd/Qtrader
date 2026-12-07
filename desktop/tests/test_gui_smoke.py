@@ -38,3 +38,19 @@ class GuiSmokeTests(unittest.TestCase):
         dialog = LoginDialog("Locked.")
         self.assertEqual(dialog.message.text(), "Locked.")
         self.assertFalse(dialog.code.isVisible())
+
+    def test_pages_are_fully_built(self):
+        from types import SimpleNamespace
+
+        from PySide6.QtWidgets import QFrame, QLineEdit, QPushButton
+
+        from qtx_desktop.pages import ChatPage, ExecutionPage, OverviewPage
+        from qtx_desktop.widgets import DataTable
+        from qtx_desktop.workers import Runner
+
+        client, runner, errors = SimpleNamespace(base_url="http://fake"), Runner(), []
+        overview = OverviewPage(client, runner, errors.append)
+        self.assertTrue(overview.findChildren(QPushButton))
+        self.assertEqual(len([w for w in overview.findChildren(QFrame) if w.objectName() == "card"]), 3)
+        self.assertEqual(len(ExecutionPage(client, runner, errors.append).findChildren(DataTable)), 2)
+        self.assertTrue(ChatPage(client, runner, errors.append).findChildren(QLineEdit))
