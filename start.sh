@@ -16,5 +16,18 @@ u.save()
 print('ADMIN', f, val, 'created' if created else 'updated', flush=True)
 "
 python manage.py showmigrations accounts
+
+python - <<'EOF'
+import os, redis
+u = os.environ.get("REDIS_URL", "")
+print("[REDISTEST] scheme:", u.split("://")[0], flush=True)
+for url in (u.replace("rediss://", "redis://", 1), u.replace("redis://", "rediss://", 1)):
+    try:
+        redis.from_url(url, socket_connect_timeout=4, socket_timeout=4).ping()
+        print("[REDISTEST] OK with scheme", url.split("://")[0], flush=True)
+    except Exception as e:
+        print("[REDISTEST] FAIL with scheme", url.split("://")[0], type(e).__name__, flush=True)
+EOF
+
 celery -A config worker -B --schedule=/tmp/celerybeat-schedule --loglevel=info --concurrency=1 --pool=solo &
 exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-10000}

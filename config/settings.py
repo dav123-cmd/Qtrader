@@ -174,15 +174,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 
-import dj_database_url, os
 
-DATABASES = {
-    "default": dj_database_url.config(
-        default=os.environ.get("DATABASE_URL"),
-        conn_max_age=600,
-        ssl_require=True,   # Render Postgres needs SSL when using the external URL
-    )
-}
 
 
 import os
@@ -385,9 +377,7 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 
-import ssl
-CELERY_BROKER_USE_SSL = {"ssl_cert_reqs": ssl.CERT_NONE}
-CELERY_REDIS_BACKEND_USE_SSL = {"ssl_cert_reqs": ssl.CERT_NONE}
+
 
 SCANNER = {
     "TOP_N": 5,                 # how many candidates get the full central-AI analysis
