@@ -1,5 +1,6 @@
 #!/bin/sh
 echo "SETTINGS=$DJANGO_SETTINGS_MODULE"
+python manage.py showmigrations | grep -v "\[X\]"
 python manage.py migrate --noinput
 python manage.py shell -c "
 #import os
