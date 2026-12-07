@@ -371,6 +371,10 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 
+import ssl
+CELERY_BROKER_USE_SSL = {"ssl_cert_reqs": ssl.CERT_NONE}
+CELERY_REDIS_BACKEND_USE_SSL = {"ssl_cert_reqs": ssl.CERT_NONE}
+
 SCANNER = {
     "TOP_N": 5,                 # how many candidates get the full central-AI analysis
     "MIN_PRESCREEN": 0.45,      # minimum pre-screen score to qualify

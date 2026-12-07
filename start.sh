@@ -16,4 +16,6 @@ u.save()
 print('ADMIN', f, val, 'created' if created else 'updated', flush=True)
 "
 python manage.py showmigrations accounts
+celery -A config worker -B --loglevel=info --concurrency=1 --pool=solo &
+exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-10000}
 exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-10000}
