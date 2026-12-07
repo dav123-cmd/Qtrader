@@ -176,8 +176,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 
-db_host = os.getenv("DB_HOST", "localhost")
-use_ssl = db_host not in ("localhost", "127.0.0.1", "db", "")
+
+import os
+
+db_host = (os.getenv("DB_HOST") or "").strip()
+use_ssl = db_host not in ("", "localhost", "127.0.0.1", "db")
 
 DATABASES = {
     "default": {
@@ -185,8 +188,8 @@ DATABASES = {
         "NAME": os.getenv("DB_NAME"),
         "USER": os.getenv("DB_USER"),
         "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": db_host,
-        "PORT": os.getenv("DB_PORT", "5432"),
+        "HOST": db_host or "localhost",
+        "PORT": os.getenv("DB_PORT") or "5432",
         "CONN_MAX_AGE": 600,
         "OPTIONS": {"sslmode": "require"} if use_ssl else {},
     }
