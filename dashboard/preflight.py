@@ -12,6 +12,32 @@ from . import status
 SOFT_ERRORS = {"mail.E001"}
 
 
+
+
+
+from django.db import connection
+from django.db.utils import OperationalError, ProgrammingError
+
+def _users_table_ready():
+    try:
+        return "accounts_user" in connection.introspection.table_names()
+    except (OperationalError, ProgrammingError):
+        return False
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 def collect():
     from django.contrib.auth import get_user_model
     from accounts.models import TwoFactorProfile

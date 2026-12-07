@@ -186,25 +186,28 @@ DATABASES = {
 
 
 import os
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote
 
 database_url = (os.getenv("DATABASE_URL") or "").strip()
+on_render = bool(os.getenv("RENDER"))  # Render sets this automatically
 
 if database_url:
     parsed = urlparse(database_url)
     db_name = (parsed.path or "").lstrip("/")
-    db_user = parsed.username or ""
-    db_password = parsed.password or ""
+    db_user = unquote(parsed.username or "")
+    db_password = unquote(parsed.password or "")
     db_host = parsed.hostname or "localhost"
     db_port = str(parsed.port or 5432)
 else:
+    if on_render:
+        raise RuntimeError("DATABASE_URL is not set on Render")
     db_name = os.getenv("DB_NAME")
     db_user = os.getenv("DB_USER")
     db_password = os.getenv("DB_PASSWORD")
     db_host = (os.getenv("DB_HOST") or "localhost").strip()
     db_port = os.getenv("DB_PORT") or "5432"
 
-use_ssl = db_host not in ("", "localhost", "127.0.0.1", "db")
+use_ssl = db_host not in ("", "localhost", "127.0.0.1", "db", "host.docker.internal")
 
 DATABASES = {
     "default": {
@@ -218,6 +221,9 @@ DATABASES = {
         "OPTIONS": {"sslmode": "require"} if use_ssl else {},
     }
 }
+
+# Temporary: shows in Render logs which DB is being used (no password)
+print(f"[DB] host={db_host} name={db_name} user={db_user}", flush=True)
 
 
 
