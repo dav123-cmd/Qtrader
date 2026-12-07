@@ -302,11 +302,14 @@ def _redis_db_url(url, db):
     return f"{head}/{db}" if tail.isdigit() else f"{base}/{db}"
 
 if not TESTING and os.getenv("CACHE_BACKEND", "locmem" if DEBUG else "redis") == "redis":
-    CACHES = {"default": {
-        "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": _redis_db_url(REDIS_URL, 1),
-    }}
+     CACHES = {"default": {
+    "BACKEND": "django.core.cache.backends.redis.RedisCache",
+    "LOCATION": _redis_db_url(REDIS_URL, 1),
+    "OPTIONS": {"socket_connect_timeout": 3, "socket_timeout": 3},
+}}
 
+CELERY_BROKER_TRANSPORT_OPTIONS = {"socket_connect_timeout": 3, "socket_timeout": 3}
+CELERY_BROKER_CONNECTION_TIMEOUT = 3
 
 LOGGING = {
     "version": 1, "disable_existing_loggers": False,
