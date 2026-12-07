@@ -36,4 +36,5 @@ cache.set('t', 1, 60); print('[CACHE] roundtrip', cache.get('t'), flush=True)
 "
 
 celery -A config worker -B --schedule=/tmp/celerybeat-schedule --loglevel=info --concurrency=1 --pool=solo &
+python manage.py collectstatic --noinput
 exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-10000}
