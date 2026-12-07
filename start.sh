@@ -17,6 +17,18 @@ python manage.py shell -c "
 #print('ADMIN', f, val, 'created' if created else 'updated', flush=True)
 "
 python manage.py shell -c "
+from django.conf import settings
+from django.core.cache import cache
+from market_data.models import Instrument
+print('[CACHE] debug', settings.DEBUG, flush=True)
+print('[CACHE] backend', settings.CACHES['default']['BACKEND'], flush=True)
+cache.set('t', 1, 60); print('[CACHE] roundtrip', cache.get('t'), flush=True)
+print('[SCAN] instruments', Instrument.objects.count(), flush=True)
+print('[SCAN] providers', settings.MARKET_DATA['PROVIDERS'], flush=True)
+"
+
+
+python manage.py shell -c "
 from django.core.cache import cache
 from django.conf import settings
 print('[CACHE]', settings.CACHES['default']['BACKEND'], flush=True)
