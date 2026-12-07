@@ -1,6 +1,19 @@
 #!/bin/sh
 echo "SETTINGS=$DJANGO_SETTINGS_MODULE"
 python manage.py migrate --noinput
-python manage.py createsuperuser --noinput || true
+python manage.py shell -c "
+import os
+from django.contrib.auth import get_user_model
+U = get_user_model()
+f = U.USERNAME_FIELD
+val = os.environ['DJANGO_SUPERUSER_USERNAME']
+u, created = U.objects.get_or_create(**{f: val})
+u.set_password(os.environ['DJANGO_SUPERUSER_PASSWORD'])
+u.is_staff = u.is_superuser = u.is_active = True
+if hasattr(u, 'email') and not u.email:
+    u.email = os.environ.get('DJANGO_SUPERUSER_EMAIL', '')
+u.save()
+print('ADMIN', f, val, 'created' if created else 'updated', flush=True)
+"
 python manage.py showmigrations accounts
 exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-10000}
