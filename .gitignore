@@ -1,4 +1,4 @@
-@"
+
 # Virtual environments
 venv/
 .venv/
@@ -34,7 +34,7 @@ data/reports/
 Thumbs.db
 .vscode/
 .idea/
-"@ | Set-Content .gitignore
+
 
 failure.txt
 text_output.txt
